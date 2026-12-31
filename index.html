@@ -366,6 +366,17 @@ footer .lnk{color:var(--on-ox);margin-top:22px}
 .gs small.s{font:13.5px/1.35 var(--sans);color:var(--muted)}
 .gs:hover .caps,.gs:focus-visible .caps{color:var(--rust)}
 .gs .bar2{margin:4px 0 2px}
+.gs .see{font:600 9.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--rust);text-decoration:underline;text-underline-offset:3px;margin-top:auto;padding-top:4px}
+.gs[aria-expanded="true"]{box-shadow:inset 0 -3px 0 var(--rust);background:linear-gradient(180deg,transparent,rgba(142,74,43,.06))}
+.gsdet .segs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.gsdet .segs button{border:1px solid var(--line-2);background:none;border-radius:20px;padding:7px 14px;font:500 13.5px/1.2 var(--sans);color:var(--cocoa);display:inline-flex;gap:8px;align-items:baseline}
+.gsdet .segs button b{font-weight:600;color:var(--adobe-d)}
+.gsdet .segs button[aria-selected="true"]{background:var(--ox);border-color:var(--ox);color:var(--on-ox)}
+.gsdet .segs button[aria-selected="true"] b{color:var(--on-ox-2)}
+.gsdet button.nm{background:none;border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.gsdet button.nm:hover b{color:var(--rust);text-decoration:underline}
+.gsdet .gsact{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px}
+.gsum .todo .tdb{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
 .gsum .todo{display:flex;flex-wrap:wrap;gap:8px 26px;margin:16px 0 0;padding:0;list-style:none;font:15px/1.4 var(--sans);color:var(--cocoa)}
 .gsum .todo li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mari-t);margin-right:9px;vertical-align:1px}
 .gsum .todo li.ok::before{background:var(--olive)}
@@ -1100,25 +1111,44 @@ function guestForm(g){
 const REG_CLOSES='2026-11-25';
 function renderGSum(){
   const box=$('#gSum'),G=S.guests;if(!box)return;if(!G.length){box.innerHTML='';return}
-  const Y=G.filter(coming),N=G.filter(g=>/^n/i.test(g.rsvp||'')),T=G.length-Y.length-N.length;
-  const R=Y.filter(g=>!isCore(g)),F=R.filter(g=>g.form_at),todo=R.filter(g=>!g.form_at),unsent=todo.filter(g=>!g.sent_at);
-  const idIn=R.filter(g=>g.id_status==='received').length,idProm=R.filter(g=>g.id_status==='promised').length;
-  const arr=Y.filter(g=>parse(g.arrive_date)).length;
+  const Y=G.filter(coming),N=G.filter(g=>/^n/i.test(g.rsvp||'')),Tn=G.filter(g=>!coming(g)&&!/^n/i.test(g.rsvp||'')),T=Tn.length;
+  const R=Y.filter(g=>!isCore(g)),F=R.filter(g=>g.form_at),todo=R.filter(g=>!g.form_at),unsent=todo.filter(g=>!g.sent_at),sentNo=todo.filter(g=>g.sent_at);
+  const idA=R.filter(g=>g.id_status==='received'),idP=R.filter(g=>g.id_status==='promised'),idNo=R.filter(g=>g.id_status!=='received'&&g.id_status!=='promised');
+  const idIn=idA.length,idProm=idP.length;
+  const arrA=Y.filter(g=>parse(g.arrive_date)),arrNo=Y.filter(g=>!parse(g.arrive_date)),arr=arrA.length;
   const pct=(a,b)=>b?Math.round(a/b*100):0,d=daysTo(REG_CLOSES);
-  const tile=(t,n,of,label,sub,c,tipTxt,bar)=>`<button class="gs" data-gtab="${t}" data-tip="${esc(tipTxt)}"><b class="num ${c}">${n}${of!=null?`<small> / ${of}</small>`:''}</b><span class="caps">${label}</span>${bar!=null?`<div class="bar2"><i style="width:${bar}%"></i></div>`:''}<small class="s">${sub}</small></button>`;
+  /* Each number opens the names behind it, split into the groups worth chasing separately. */
+  const SEG={
+    coming:['list',[['Coming',Y],['Not coming',N],['Not sure',Tn]]],
+    reg:['form',[['Registered',F],['Still to register',todo]]],
+    todo:['form',[['Link not sent yet',unsent],['Link sent, no reply yet',sentNo]]],
+    ids:['list',[['ID received',idA],['Said they’ll send one',idP],['Nothing yet',idNo]]],
+    arr:['arrivals',[['Arrival date known',arrA],['Haven’t said yet',arrNo]]]};
+  const open=S.gSum&&SEG[S.gSum.k]?S.gSum:null;
+  const tile=(k,n,of,label,sub,c,tipTxt,bar)=>`<button class="gs" data-gsum="${k}" aria-expanded="${!!(open&&open.k===k)}" data-tip="${esc(tipTxt)}"><b class="num ${c}">${n}${of!=null?`<small> / ${of}</small>`:''}</b><span class="caps">${label}</span>${bar!=null?`<div class="bar2"><i style="width:${bar}%"></i></div>`:''}<small class="s">${sub}</small><span class="see">${open&&open.k===k?'Hide names':'See names'}</span></button>`;
   const tiles=[
-    tile('list',Y.length,null,'Coming',`${N.length} not coming${T?` · ${T} not sure`:''}`,'c-done','Guests who said yes. Tap to see the whole list.'),
-    tile('form',F.length,R.length,'Registered',`${pct(F.length,R.length)}% have filled in the travel form`,F.length===R.length?'c-done':'c-waiting','Guests (not counting our own family) who have filled in the travel form.',pct(F.length,R.length)),
-    tile('form',todo.length,null,'Still to register',unsent.length?`${unsent.length} not sent their link yet`:'All links sent; waiting for replies',todo.length?'c-open':'c-calm','Coming, but no travel form yet. Tap to see who.'),
-    tile('list',idIn,R.length,'Photo IDs in',`${idProm} said they’ll send one`,idIn===R.length?'c-done':'c-waiting','Passport (or Aadhaar for Indian guests) received for the hotel. The files are kept in GUEST_IDS on Sparsh’s computer.',pct(idIn,R.length)),
-    tile('arrivals',arr,Y.length,'Arrival date known',Y.length-arr?`${Y.length-arr} haven’t said yet`:'Everyone has told us',arr===Y.length?'c-done':'c-calm','Guests who have told us the day they arrive. Tap to see arrivals by day.',pct(arr,Y.length)),
+    tile('coming',Y.length,null,'Coming',`${N.length} not coming${T?` · ${T} not sure`:''}`,'c-done','Guests who said yes. Tap to see the names.'),
+    tile('reg',F.length,R.length,'Registered',`${pct(F.length,R.length)}% have filled in the travel form`,F.length===R.length?'c-done':'c-waiting','Guests (not counting our own family) who have filled in the travel form. Tap to see who has and who hasn’t.',pct(F.length,R.length)),
+    tile('todo',todo.length,null,'Still to register',unsent.length?`${unsent.length} not sent their link yet`:'All links sent; waiting for replies',todo.length?'c-open':'c-calm','Coming, but no travel form yet. Tap to see who.'),
+    tile('ids',idIn,R.length,'Photo IDs in',`${idProm} said they’ll send one`,idIn===R.length?'c-done':'c-waiting','Passport (or Aadhaar for Indian guests) received for the hotel. Tap to see whose is in and whose is missing.',pct(idIn,R.length)),
+    tile('arr',arr,Y.length,'Arrival date known',Y.length-arr?`${Y.length-arr} haven’t said yet`:'Everyone has told us',arr===Y.length?'c-done':'c-calm','Guests who have told us the day they arrive. Tap to see who has and who hasn’t.',pct(arr,Y.length)),
   ].join('');
-  const next=[];
-  if(todo.length)next.push(`<li><b>${todo.length}</b> still to register${d!=null?(d>0?`: the form closes in <b>${d} ${d===1?'day':'days'}</b> (${fmtShort(REG_CLOSES)})`:d===0?': the form closes <b>today</b>':`: the form closed on ${fmtShort(REG_CLOSES)}`):''}</li>`);
-  if(unsent.length)next.push(`<li><b>${unsent.length}</b> ${unsent.length===1?'guest hasn’t':'guests haven’t'} been sent their link</li>`);
-  if(idProm)next.push(`<li>Chase <b>${idProm}</b> for their photo ID</li>`);
+  let det='';
+  if(open){
+    const [tab,segs]=SEG[open.k],i=Math.min(open.i||0,segs.length-1),[label,arr0]=segs[i];
+    const lists=[...new Set(G.map(g=>g.list||'Other'))];
+    const cols=lists.map(L=>{const a=arr0.filter(g=>(g.list||'Other')===L).sort((p,q)=>p.name.localeCompare(q.name));
+      return a.length?`<div><h4>${esc(L)}<small>${a.length}</small></h4>${a.map(g=>`<button class="nm" data-gsopen="${esc(g.id)}"><b>${esc(g.name)}</b>${g.group&&g.group!==L?`<span>${esc(g.group)}</span>`:''}</button>`).join('')}</div>`:''}).join('');
+    det=`<div class="gdet gsdet" id="gsDet"><div class="segs" role="tablist">${segs.map(([l,a],j)=>`<button role="tab" data-gsum="${open.k}" data-gi="${j}" aria-selected="${j===i}">${l}<b class="num">${a.length}</b></button>`).join('')}</div>
+      ${arr0.length?`<div class="cols">${cols}</div>`:'<p class="none">Nobody in this group.</p>'}
+      <p class="gsact">${arr0.length?`<button class="lnk" data-gscopy="${esc(arr0.map(g=>g.name).sort((p,q)=>p.localeCompare(q)).join(', '))}" data-gslabel="${esc(label)}">Copy these ${arr0.length} names</button>`:''}<button class="lnk" data-gtab="${tab}">Open the full table</button></p></div>`;
+  }
+  const next=[],tb=(k,i,h)=>`<li><button class="tdb" data-gsum="${k}" data-gi="${i}" data-keep="1">${h}</button></li>`;
+  if(todo.length)next.push(tb('reg',1,`<b>${todo.length}</b> still to register${d!=null?(d>0?`: the form closes in <b>${d} ${d===1?'day':'days'}</b> (${fmtShort(REG_CLOSES)})`:d===0?': the form closes <b>today</b>':`: the form closed on ${fmtShort(REG_CLOSES)}`):''}`));
+  if(unsent.length)next.push(tb('todo',0,`<b>${unsent.length}</b> ${unsent.length===1?'guest hasn’t':'guests haven’t'} been sent their link`));
+  if(idProm)next.push(tb('ids',1,`Chase <b>${idProm}</b> for their photo ID`));
   if(!next.length)next.push('<li class="ok">Everyone is registered. Nothing to chase.</li>');
-  box.innerHTML=`<div class="gs-g">${tiles}</div><ul class="todo">${next.join('')}</ul>${whenHTML(Y)}`;
+  box.innerHTML=`<div class="gs-g">${tiles}</div>${det}<ul class="todo">${next.join('')}</ul>${whenHTML(Y)}`;
 }
 /* Who's here when: one column per day. Guests who haven't told us are expected from Sat 30 Jan to Mon 1 Feb. */
 const GDAYS=[['pre','Before 29 Jan','Arriving early'],['2027-01-29','Fri 29 Jan','Early arrivals'],['2027-01-30','Sat 30 Jan','Welcome lunch, mehendi · Sangeet Night'],['2027-01-31','Sun 31 Jan','Haldi · baraat · pheras'],['2027-02-01','Mon 1 Feb','Check-out by 10 am'],['post','After 1 Feb','Staying on']];
@@ -1314,9 +1344,12 @@ const goTracker=f=>{S.f={status:'active',who:'',type:'',q:'',...f};$('#q').value
 
 /* ---------- events ---------- */
 document.addEventListener('click',async ev=>{
-  const el=ev.target.closest('[data-gday],[data-go],[data-open],[data-who],[data-group],[data-toggle],[data-s],[data-quick],[data-edit],[data-del],[data-confirmdel],[data-cancel],[data-addin],[data-gtab],[data-gch],[data-grow],[data-gedit],[data-copylink],[data-copymsg],[data-gsent],[data-copygroup],[data-copyform],[data-pday],[data-pnode],[data-plane],[data-cday]');if(!el)return;
+  const el=ev.target.closest('[data-gsum],[data-gscopy],[data-gsopen],[data-gday],[data-go],[data-open],[data-who],[data-group],[data-toggle],[data-s],[data-quick],[data-edit],[data-del],[data-confirmdel],[data-cancel],[data-addin],[data-gtab],[data-gch],[data-grow],[data-gedit],[data-copylink],[data-copymsg],[data-gsent],[data-copygroup],[data-copyform],[data-pday],[data-pnode],[data-plane],[data-cday]');if(!el)return;
   const D=el.dataset;
   if(D.gday){S.gDay=S.gDay===D.gday?null:D.gday;renderGSum();return}
+  if(D.gsum){const pick=D.gi!==undefined;S.gSum=!pick&&S.gSum&&S.gSum.k===D.gsum?null:{k:D.gsum,i:pick?+D.gi:0};renderGSum();if(S.gSum&&(!pick||D.keep))setTimeout(()=>$('#gsDet')?.scrollIntoView({block:'nearest',behavior:'smooth'}),40);return}
+  if(D.gscopy){copy(D.gscopy,D.gslabel+' names');return}
+  if(D.gsopen){const g=S.guests.find(x=>x.id===D.gsopen);if(!g)return;S.g.tab='list';S.g.list='';S.g.q=g.name;$('#gq').value=g.name;S.gRow=g.id;S.gEdit=null;renderGuests();setTimeout(()=>document.querySelector(`[data-grow="${CSS.escape(g.id)}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),60);return}
   if(D.go){const g=D.go;goTracker(g==='decisions'?{type:'decision'}:{status:g});return}
   if(D.open){const t=S.tasks.find(x=>x.id===D.open);if(!t)return;goTracker({status:'all'});S.open.add(t.area);S.openRow=t.id;renderTracker();setTimeout(()=>document.getElementById('row-'+t.id)?.scrollIntoView({block:'center'}),60);return}
   if(D.who){goTracker({who:D.who});return}
