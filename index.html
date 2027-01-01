@@ -463,6 +463,68 @@ footer .lnk{color:var(--on-ox);margin-top:22px}
 .rp-chip:disabled{cursor:default;opacity:.8}
 .rp-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;background:#1F4485;color:#fff;font:600 14px/1.35 var(--sans);padding:12px 16px 12px 20px;display:flex;gap:16px;align-items:center;border-radius:999px;box-shadow:0 14px 40px -10px rgba(31,68,133,.7);max-width:calc(100vw - 24px)}
 .rp-bar button{background:rgba(255,255,255,.16);border:0;border-radius:999px;font:600 12px var(--sans);color:inherit;padding:7px 12px;cursor:pointer;flex:none}
+/* guests: summary in the band, names and details in overlays */
+[data-view="guests"] .wrap{max-width:1240px}
+[data-view="guests"] .tband{padding-top:38px}
+.gh{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr) minmax(0,1.15fr);gap:clamp(20px,3vw,52px);align-items:stretch;padding-bottom:30px}
+.gh>div{display:flex;flex-direction:column}.gh>div>:last-child{flex:1}
+.gh .caps{color:var(--on-ox-2)}
+.gh-n b{display:block;font:400 clamp(76px,8.6vw,124px)/.88 var(--serif);letter-spacing:-.02em;margin-top:auto;padding-top:10px;flex:0 0 auto!important}
+.gh-n p:last-child{flex:0 0 auto!important}
+.gh-n p{font:15px/1.4 var(--sans);color:var(--on-ox-2);margin:12px 0 0}
+.gh-n button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(230,201,163,.5);text-underline-offset:4px}
+.gh-n button:hover{color:var(--on-ox)}
+.gh-miss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.gst{appearance:none;border:1px solid rgba(244,233,218,.24);background:rgba(244,233,218,.09);border-radius:14px;padding:14px 16px 15px;text-align:left;color:var(--on-ox);font:inherit;cursor:pointer;display:block;width:100%;transition:background .15s,transform .15s}
+.gst>*{display:block;text-align:left}
+.gst:hover{background:rgba(244,233,218,.12);transform:translateY(-1px)}
+.gst .k{font:600 10px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.gst b{font:400 40px/1 var(--serif);margin:8px 0 4px}
+.gst b.ok{color:#B9D6AE}.gst b.todo{color:#F4C9A0}
+.gst .s{font:12.5px/1.3 var(--sans);color:var(--on-ox-2)}
+.gst .bar{height:3px;border-radius:2px;background:rgba(244,233,218,.18);margin-top:8px;position:relative}
+.gst .bar i{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--on-ox-2)}
+.gh-days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;min-height:150px;margin-top:10px}
+.gdb{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;text-align:center;gap:5px;min-width:0}
+.gdb b{font:400 19px/1 var(--serif);color:var(--on-ox)}
+.gdb i{display:block;border-radius:5px 5px 2px 2px;background:rgba(244,233,218,.28);min-height:3px;transition:background .15s}
+.gdb.wed i{background:var(--on-ox-2)}
+.gdb:hover i,.gdb:focus-visible i{background:#fff}
+.gdb span{font:600 9px/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--on-ox-2);white-space:nowrap}
+.dots{display:inline-flex;gap:5px;justify-content:flex-end}
+.dots i{width:22px;height:22px;border-radius:50%;font:600 9.5px/22px var(--sans);text-align:center;font-style:normal;letter-spacing:.02em;border:1px solid var(--line-2);color:#B7A48E}
+.dots i.y{background:var(--olive);border-color:var(--olive);color:#fff}
+.dots i.p{background:none;border-color:var(--mari);color:var(--mari-t)}
+.dots i.na{visibility:hidden}
+.grow .ln{grid-template-columns:minmax(0,1fr) 112px 170px 70px 118px}
+.grow .ln .rm{font:400 19px/1 var(--serif);color:var(--ox)}
+.gkey{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:12.5px/1.3 var(--sans);color:var(--muted);margin-left:auto}
+.gkey .dots i{width:18px;height:18px;line-height:18px;font-size:8.5px}
+.gkey span{display:inline-flex;gap:5px;align-items:center}
+.pop-segs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.pop-segs button{border:1px solid var(--line-2);background:none;border-radius:20px;padding:6px 11px;font:500 12.5px/1.2 var(--sans);color:var(--cocoa);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.pop-segs button b{font-weight:600;color:var(--adobe-d)}
+.pop-segs button[aria-selected="true"]{background:var(--ox);border-color:var(--ox);color:var(--on-ox)}
+.pop-segs button[aria-selected="true"] b{color:var(--on-ox-2)}
+.rp-pop.gpop{width:min(420px,calc(100vw - 24px))}
+.rp-pop.gpop ul{max-height:min(34vh,360px)}
+.rp-pop .grp{font:600 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--adobe-d);padding:12px 0 2px;border:0;display:flex;justify-content:space-between}
+.rp-pop li.grp{border-bottom:0}
+.rp-pop li i{font-style:normal;color:var(--muted);font-size:12px;text-align:right;white-space:nowrap;max-width:58%;overflow:hidden;text-overflow:ellipsis}
+.gdr{position:fixed;inset:0;z-index:70;background:rgba(43,26,18,.42);display:flex;justify-content:flex-end;animation:gdrF .16s ease-out}
+.gdr-in{width:min(520px,100%);height:100%;overflow:auto;background:var(--paper-2);box-shadow:-20px 0 50px -20px rgba(43,26,18,.5);padding:22px 24px calc(30px + env(safe-area-inset-bottom));animation:gdrS .2s ease-out}
+@keyframes gdrF{from{background:rgba(43,26,18,0)}}@keyframes gdrS{from{transform:translateX(30px);opacity:.4}}
+.gdr-in .x{float:right;width:34px;height:34px;border:0;background:none;border-radius:50%;font:400 22px/1 var(--sans);color:var(--muted);cursor:pointer;margin:-6px -8px 0 0}
+.gdr-in .x:hover{background:var(--sand)}
+.gdr-in h2{font:400 36px/1.05 var(--serif);color:var(--ox);margin:4px 0 0;text-wrap:balance}
+.gdr-in h2 i{color:var(--rust)}
+.gdr-in .dots{margin-top:12px;justify-content:flex-start}
+.gdr-in .note,.gdr-in .note.scal{border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 4px;margin:16px 0 0;background:none;box-shadow:none;-webkit-mask:none;mask:none}
+.gdr-in .note::before,.gdr-in .note::after{display:none}
+.gdr-in .pname{font:400 22px/1.2 var(--serif);color:var(--ox);margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.gdr-in .form{grid-template-columns:1fr 1fr}
+@media (max-width:980px){.gh{grid-template-columns:1fr 1fr}.gh-n{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.gh-n b{font-size:72px}}
+@media (max-width:640px){.gh{grid-template-columns:1fr}.gst b{font-size:30px}.gh-days{height:104px}.grow .ln{grid-template-columns:1fr auto;grid-template-areas:"nm rs" "ar fs"}.grow .ln .rm{display:none}.gkey{margin-left:0}}
 /* guest summary (top of Guests) */
 .gsum{padding:34px 0 6px}
 .gsum .gs-g{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -879,8 +941,7 @@ button.lnkt:hover{color:var(--rust)}
 <section data-view="guests" hidden>
   <div class="band tband">
     <div class="wrap">
-      <p class="caps">The guests</p>
-      <h1 id="gHead">Everyone who’s <i>coming.</i></h1>
+      <div class="gh" id="gHero"></div>
       <div class="ttools">
         <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search guests…" aria-label="Search guests"></label>
         <select class="psel" id="gList" aria-label="Filter by list"><option value="">All lists</option></select>
@@ -889,10 +950,10 @@ button.lnkt:hover{color:var(--rust)}
     </div>
   </div>
   <div class="wrap">
-    <div class="gsum" id="gSum" aria-label="Guest summary"></div>
     <div class="tbar" id="gBar"><button class="lnk" id="gExp">Expand all</button><button class="lnk" id="gCol">Collapse all</button><span class="sp"></span></div>
     <div class="chapters" id="gBody"></div>
   </div>
+  <div class="gdr" id="gDrawer" hidden><div class="gdr-in" role="dialog" aria-modal="true" aria-label="Guest details" id="gDrawerIn"></div></div>
 </section>
 
 <!-- ================= ROOMS ================= -->
@@ -1166,18 +1227,27 @@ const isCore=g=>g.core==='Y';
 const unitOf=g=>[g,...mates(g)].sort((a,b)=>a.id.localeCompare(b.id));
 function units(list){const seen=new Set(),out=[];list.forEach(g=>{if(seen.has(g.id))return;const u=unitOf(g);u.forEach(x=>seen.add(x.id));out.push(u)});return out}
 const unitName=u=>u.length===1?esc(u[0].name):u.length===2?`${esc(u[0].name)} <i>&amp;</i> ${esc(u[1].name)}`:`${u.slice(0,-1).map(x=>esc(x.name)).join(', ')} <i>&amp;</i> ${esc(u[u.length-1].name)}`;
+/* four dots per guest or household: travel Form, photo ID, Arrival date, Room */
+function gDots(u){
+  const c=u.filter(coming);if(!c.length)return'';
+  const st=(done,part)=>done?'y':part?'p':'';
+  const reg=c.filter(x=>!isCore(x)),f=reg.length?st(reg.every(x=>x.form_at),reg.some(x=>x.form_at||x.sent_at)):'na',d=reg.length?st(reg.every(x=>x.id_status==='received'),reg.some(x=>x.id_status)):'na';
+  const a=st(c.every(x=>parse(x.arrive_date)),c.some(x=>parse(x.arrive_date))),r=st(c.every(x=>String(x.room||'').trim()),c.some(x=>String(x.room||'').trim()));
+  const tip=(k,v)=>`${k}: ${v==='y'?'done':v==='p'?'partly':v==='na'?'not needed':'missing'}`;
+  return`<span class="dots" aria-label="${[tip('Travel form',f),tip('Photo ID',d),tip('Arrival date',a),tip('Room',r)].join('. ')}"><i class="${f}" data-tip="${tip('Travel form',f)}">F</i><i class="${d}" data-tip="${tip('Photo ID',d)}">ID</i><i class="${a}" data-tip="${tip('Arrival date',a)}">A</i><i class="${r}" data-tip="${tip('Room',r)}">R</i></span>`;
+}
 function unitRow(u){
   const h=u[0],open=S.gRow===h.id,c=u.filter(coming),a=c.find(x=>x.arrive_date)||h;
   const arr=a.arrive_date?`${fmtShort(a.arrive_date)}${a.arrive_time?' · '+esc(a.arrive_time):''}<em>${esc(a.arrive_mode||'')}${a.arrive_ref?' '+esc(a.arrive_ref):''}</em>`:'<span class="dt nd" style="font-size:15px">—</span>';
   const rs=u.length===1||new Set(u.map(x=>RS(x))).size===1?RS(h):`<span class="sw s-open">${c.length} of ${u.length} coming</span>`;
   const fin=c.filter(x=>x.form_at).length,fs=u.some(isCore)?'<span class="sw s-waiting">Family</span>':c.length?(fin===c.length?`<span class="sw s-done">${c.length>1?'Forms':'Form'} in</span>`:fin?`<span class="sw s-open">${fin} of ${c.length} forms in</span>`:c.some(x=>x.sent_at)?'<span class="sw s-waiting">Sent</span>':'<span class="sw s-open">Not sent</span>'):'';
   return`<div class="item grow${open?' open':''}${!c.length?' no':''}" id="g-${esc(h.id)}"><button class="ln" data-grow="${esc(h.id)}" aria-expanded="${open}">
-    <span class="nm">${unitName(u)}</span><span class="rs">${rs}</span><span class="ar num">${arr}</span><span class="rm">${esc(h.room_block||'')}${h.room?' · '+esc(h.room):''}</span><span class="fs">${fs}</span></button>${open?`<div class="unit">${u.map(x=>guestNote(x,u.length>1)).join('')}</div>`:''}</div>`}
+    <span class="nm">${unitName(u)}</span><span class="rs">${rs}</span><span class="ar num">${arr}</span><span class="rm num">${esc([...new Set(u.map(x=>String(x.room||'').trim()).filter(Boolean))].join(', '))}</span><span class="fs">${gDots(u)}</span></button></div>`}
 function guestRow(g){
   const open=S.gRow===g.id,arr=g.arrive_date?`${fmtShort(g.arrive_date)}${g.arrive_time?' · '+esc(g.arrive_time):''}<em>${esc(g.arrive_mode||'')}${g.arrive_ref?' '+esc(g.arrive_ref):''}</em>`:'<span class="dt nd" style="font-size:15px">—</span>';
   const fs=coming(g)&&!isCore(g)?(g.form_at?'<span class="sw s-done">Form in</span>':g.sent_at?'<span class="sw s-waiting">Sent</span>':'<span class="sw s-open">Not sent</span>'):'';
   return`<div class="item grow${open?' open':''}${/^n/i.test(g.rsvp||'')?' no':''}" id="g-${esc(g.id)}"><button class="ln" data-grow="${esc(g.id)}" aria-expanded="${open}">
-    <span class="nm">${esc(g.name)}${mates(g).length===1?`<small>& ${esc(first(mates(g)[0].name))}</small>`:mates(g).length>1?`<small>+${mates(g).length}</small>`:''}</span><span class="rs">${RS(g)}</span><span class="ar num">${arr}</span><span class="rm">${esc(g.room_block||'')}${g.room?' · '+esc(g.room):''}</span><span class="fs">${fs}</span></button>${open?guestNote(g):''}</div>`}
+    <span class="nm">${esc(g.name)}${mates(g).length===1?`<small>& ${esc(first(mates(g)[0].name))}</small>`:mates(g).length>1?`<small>+${mates(g).length}</small>`:''}</span><span class="rs">${RS(g)}</span><span class="ar num">${arr}</span><span class="rm num">${esc(g.room||'')}</span><span class="fs">${gDots([g])}</span></button></div>`}
 function guestNote(g,multi){
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
   const head=multi?`<p class="pname">${esc(g.name)} ${RS(g)}</p>`:'';
@@ -1225,46 +1295,53 @@ function guestForm(g){
     <div class="acts full"><button class="btn rust" type="submit">Save guest</button><span class="msg" data-msg></span></div></form>`}
 /* Plain-English summary at the top of Guests: five numbers and what to do next. Tap a number to open that view. */
 const REG_CLOSES='2026-11-25';
-function renderGSum(){
-  const box=$('#gSum'),G=S.guests;if(!box)return;if(!G.length){box.innerHTML='';return}
-  const Y=G.filter(coming),N=G.filter(g=>/^n/i.test(g.rsvp||'')),Tn=G.filter(g=>!coming(g)&&!/^n/i.test(g.rsvp||'')),T=Tn.length;
+function gData(){
+  const G=S.guests,Y=G.filter(coming),Tn=G.filter(g=>!coming(g));
   const R=Y.filter(g=>!isCore(g)),F=R.filter(g=>g.form_at),todo=R.filter(g=>!g.form_at),unsent=todo.filter(g=>!g.sent_at),sentNo=todo.filter(g=>g.sent_at);
   const idA=R.filter(g=>g.id_status==='received'),idP=R.filter(g=>g.id_status==='promised'),idNo=R.filter(g=>g.id_status!=='received'&&g.id_status!=='promised');
-  const idIn=idA.length,idProm=idP.length;
-  const arrA=Y.filter(g=>parse(g.arrive_date)),arrNo=Y.filter(g=>!parse(g.arrive_date)),arr=arrA.length;
-  const pct=(a,b)=>b?Math.round(a/b*100):0,d=daysTo(REG_CLOSES);
-  /* Each number opens the names behind it, split into the groups worth chasing separately. */
-  const SEG={
-    coming:['list',[['Coming',Y],['Not sure',Tn]]],
-    reg:['form',[['Registered',F],['Still to register',todo]]],
-    todo:['form',[['Link not sent yet',unsent],['Link sent, no reply yet',sentNo]]],
-    ids:['list',[['ID received',idA],['Said they’ll send one',idP],['Nothing yet',idNo]]],
-    arr:['arrivals',[['Arrival date known',arrA],['Haven’t said yet',arrNo]]]};
-  const open=S.gSum&&SEG[S.gSum.k]?S.gSum:null;
-  const tile=(k,n,of,label,sub,c,tipTxt,bar)=>`<button class="gs" data-gsum="${k}" aria-expanded="${!!(open&&open.k===k)}" data-tip="${esc(tipTxt)}"><b class="num ${c}">${n}${of!=null?`<small> / ${of}</small>`:''}</b><span class="caps">${label}</span>${bar!=null?`<div class="bar2"><i style="width:${bar}%"></i></div>`:''}<small class="s">${sub}</small><span class="see">${open&&open.k===k?'Hide names':'See names'}</span></button>`;
-  const tiles=[
-    tile('coming',Y.length,null,'Coming',T?`${T} not sure yet`:'Everyone listed has said yes','c-done','Guests who said yes. Tap to see the names.'),
-    tile('reg',F.length,R.length,'Registered',`${pct(F.length,R.length)}% have filled in the travel form`,F.length===R.length?'c-done':'c-waiting','Guests (not counting our own family) who have filled in the travel form. Tap to see who has and who hasn’t.',pct(F.length,R.length)),
-    tile('todo',todo.length,null,'Still to register',unsent.length?`${unsent.length} not sent their link yet`:'All links sent; waiting for replies',todo.length?'c-open':'c-calm','Coming, but no travel form yet. Tap to see who.'),
-    tile('ids',idIn,R.length,'Photo IDs in',`${idProm} said they’ll send one`,idIn===R.length?'c-done':'c-waiting','Passport (or Aadhaar for Indian guests) received for the hotel. Tap to see whose is in and whose is missing.',pct(idIn,R.length)),
-    tile('arr',arr,Y.length,'Arrival date known',Y.length-arr?`${Y.length-arr} haven’t said yet`:'Everyone has told us',arr===Y.length?'c-done':'c-calm','Guests who have told us the day they arrive. Tap to see who has and who hasn’t.',pct(arr,Y.length)),
-  ].join('');
-  let det='';
-  if(open){
-    const [tab,segs]=SEG[open.k],i=Math.min(open.i||0,segs.length-1),[label,arr0]=segs[i];
-    const lists=[...new Set(G.map(g=>g.list||'Other'))];
-    const cols=lists.map(L=>{const a=arr0.filter(g=>(g.list||'Other')===L).sort((p,q)=>p.name.localeCompare(q.name));
-      return a.length?`<div><h4>${esc(L)}<small>${a.length}</small></h4>${a.map(g=>`<button class="nm" data-gsopen="${esc(g.id)}"><b>${esc(g.name)}</b>${g.group&&g.group!==L?`<span>${esc(g.group)}</span>`:''}</button>`).join('')}</div>`:''}).join('');
-    det=`<div class="gdet gsdet" id="gsDet"><div class="segs" role="tablist">${segs.map(([l,a],j)=>`<button role="tab" data-gsum="${open.k}" data-gi="${j}" aria-selected="${j===i}">${l}<b class="num">${a.length}</b></button>`).join('')}</div>
-      ${arr0.length?`<div class="cols">${cols}</div>`:'<p class="none">Nobody in this group.</p>'}
-      <p class="gsact">${arr0.length?`<button class="lnk" data-gscopy="${esc(arr0.map(g=>g.name).sort((p,q)=>p.localeCompare(q)).join(', '))}" data-gslabel="${esc(label)}">Copy these ${arr0.length} names</button>`:''}<button class="lnk" data-gtab="${tab}">Open the full table</button></p></div>`;
-  }
-  const next=[],tb=(k,i,h)=>`<li><button class="tdb" data-gsum="${k}" data-gi="${i}" data-keep="1">${h}</button></li>`;
-  if(todo.length)next.push(tb('reg',1,`<b>${todo.length}</b> still to register${d!=null?(d>0?`: the form closes in <b>${d} ${d===1?'day':'days'}</b> (${fmtShort(REG_CLOSES)})`:d===0?': the form closes <b>today</b>':`: the form closed on ${fmtShort(REG_CLOSES)}`):''}`));
-  if(unsent.length)next.push(tb('todo',0,`<b>${unsent.length}</b> ${unsent.length===1?'guest hasn’t':'guests haven’t'} been sent their link`));
-  if(idProm)next.push(tb('ids',1,`Chase <b>${idProm}</b> for their photo ID`));
-  if(!next.length)next.push('<li class="ok">Everyone is registered. Nothing to chase.</li>');
-  box.innerHTML=`<div class="gs-g">${tiles}</div>${det}<ul class="todo">${next.join('')}</ul>${whenHTML(Y)}`;
+  const arrA=Y.filter(g=>parse(g.arrive_date)),arrNo=Y.filter(g=>!parse(g.arrive_date));
+  const rmA=Y.filter(g=>String(g.room||'').trim()),rmNo=Y.filter(g=>!String(g.room||'').trim());
+  return{G,Y,Tn,R,SEG:{
+    coming:['Who’s coming',[['Coming',Y],['Not sure yet',Tn]]],
+    form:['Travel form',[['Link not sent yet',unsent],['Sent, no reply yet',sentNo],['Filled in',F]]],
+    ids:['Photo ID',[['Nothing yet',idNo],['Said they’ll send one',idP],['Received',idA]]],
+    arr:['Arrival date',[['Haven’t said yet',arrNo],['Known',arrA]]],
+    room:['Room',[['No room yet',rmNo],['Has a room',rmA]]]}};
+}
+function renderGSum(){
+  const box=$('#gHero'),D=gData(),{Y,Tn,R,SEG}=D;if(!box)return;
+  if(!D.G.length){box.innerHTML='<div class="gh-n"><p class="caps">The guests</p><b class="num">–</b></div>';return}
+  const card=(k,label,done,of)=>{const left=of-done;return`<button class="gst" data-gsum="${k}"><span class="k">${label}</span><b class="num ${left?'todo':'ok'}">${left||'✓'}</b><span class="s">${left?`still missing · ${done} of ${of} in`:`all ${of} in`}</span><span class="bar"><i style="width:${of?done/of*100:0}%"></i></span></button>`};
+  const st=Y.map(g=>({g,...gStay(g)})),here=GDAYS.map((d,i)=>st.filter(x=>x.ai<=i&&x.di>=i).length),mx=Math.max(1,...here);
+  const lab=['Before','Fri 29','Sat 30','Sun 31','Mon 1','After'];
+  box.innerHTML=`<div class="gh-n"><p class="caps">The guests</p><b class="num">${Y.length}</b><p>coming${Tn.length?` · <button data-gsum="coming" data-gi="1">${Tn.length} not sure yet</button>`:''}</p></div>
+    <div><p class="caps">Still to chase</p><div class="gh-miss">${card('form','Travel form',SEG.form[1][2][1].length,R.length)}${card('ids','Photo ID',SEG.ids[1][2][1].length,R.length)}${card('arr','Arrival date',SEG.arr[1][1][1].length,Y.length)}${card('room','Room',SEG.room[1][1][1].length,Y.length)}</div></div>
+    <div><p class="caps">At the hotel each day <span class="q" tabindex="0" data-tip="From the dates guests gave. Anyone who hasn’t said is counted as arriving Sat 30 Jan and leaving Mon 1 Feb. Tap a day for names.">?</span></p>
+      <div class="gh-days">${GDAYS.map((d,i)=>`<button class="gdb${i===2||i===3?' wed':''}" data-gday="${d[0]}" aria-label="${esc(d[1])}: ${here[i]} people"><b class="num">${here[i]}</b><i style="height:${Math.round(here[i]/mx*104)}px"></i><span>${lab[i]}</span></button>`).join('')}</div></div>`;
+}
+/* names behind a number, in a floating bubble */
+function gsPop(k,i){
+  const D=gData(),seg=D.SEG[k];if(!seg)return;const anchor=document.querySelector(`.gst[data-gsum="${k}"]`)||document.querySelector(`[data-gsum="${k}"]`);
+  i=Math.min(i||0,seg[1].length-1);const[label,arr]=seg[1][i],lists=[...new Set(D.G.map(g=>g.list||'Other'))];
+  const rows=lists.map(L=>{const a=arr.filter(g=>(g.list||'Other')===L).sort((p,q)=>p.name.localeCompare(q.name));
+    return a.length?`<li class="grp"><span>${esc(L)}</span><span>${a.length}</span></li>`+a.map(g=>`<li><button data-gsopen="${esc(g.id)}"><em>${esc(g.name)}</em></button>${g.group&&g.group!==L?`<i>${esc(g.group)}</i>`:''}</li>`).join(''):''}).join('');
+  rpPop(anchor,`<p class="caps">${esc(seg[0])}</p><h4>${arr.length}</h4><div class="pop-segs" role="tablist">${seg[1].map(([l,a],j)=>`<button role="tab" data-gsum="${k}" data-gi="${j}" aria-selected="${j===i}">${l}<b class="num">${a.length}</b></button>`).join('')}</div>
+    ${arr.length?`<ul>${rows}</ul><div class="act"><button class="btn ghost" data-gscopy="${esc(arr.map(g=>g.name).sort((p,q)=>p.localeCompare(q)).join(', '))}" data-gslabel="${esc(label)}">Copy these ${arr.length} names</button></div>`:'<p class="note">Nobody in this group.</p>'}`,'gpop');
+}
+function gdPop(k,anchor){
+  const i=GDAYS.findIndex(d=>d[0]===k);if(i<0)return;const st=S.guests.filter(coming).map(g=>({g,...gStay(g)}));
+  const tm=(g,A)=>[A?g.arrive_time:g.depart_time,A?g.arrive_mode:g.depart_mode,A?g.arrive_ref:g.depart_ref].filter(x=>x&&x!=='TBD').join(' · ');
+  const here=st.filter(x=>x.ai<=i&&x.di>=i),ins=st.filter(x=>x.a===i),outs=st.filter(x=>x.d===i),unk=i===2?st.filter(x=>x.a==null):i===4?st.filter(x=>x.d==null):[];
+  const sec=(t,arr,A)=>arr.length?`<li class="grp"><span>${t}</span><span>${arr.length}</span></li>`+arr.sort((p,q)=>p.g.name.localeCompare(q.g.name)).map(x=>`<li><button data-gsopen="${esc(x.g.id)}"><em>${esc(x.g.name)}</em></button><i>${esc(A==null?x.g.list||'':tm(x.g,A)||x.g.list||'')}</i></li>`).join(''):'';
+  rpPop(anchor,`<p class="caps">${esc(GDAYS[i][1])} · ${esc(GDAYS[i][2])}</p><h4>${here.length} at the hotel</h4><ul>${sec('Arriving',ins,true)}${sec('Leaving',outs,false)}${sec(i===2?'Arrival not said (counted here)':'Departure not said (counted here)',unk,null)}${!ins.length&&!outs.length&&!unk.length?sec('At the hotel',here,null):''}</ul>`,'gpop');
+}
+/* one guest or household, in a drawer over the page */
+function renderGDrawer(){
+  const dr=$('#gDrawer');if(!dr)return;const g=S.gRow&&S.guests.find(x=>x.id===S.gRow);
+  if(!g){dr.hidden=true;return}
+  const u=unitOf(g),keep=dr.hidden?0:$('#gDrawerIn').scrollTop;
+  $('#gDrawerIn').innerHTML=`<button class="x" data-grow="${esc(g.id)}" aria-label="Close">×</button><p class="caps">${esc(g.list||'')}${g.group?' · '+esc(g.group):''}</p><h2>${unitName(u)}</h2>${gDots(u)}${u.map(x=>guestNote(x,u.length>1)).join('')}`;
+  dr.hidden=false;$('#gDrawerIn').scrollTop=keep;
 }
 /* Who's here when: one column per day. Guests who haven't told us are expected from Sat 30 Jan to Mon 1 Feb. */
 const GDAYS=[['pre','Before 29 Jan','Arriving early'],['2027-01-29','Fri 29 Jan','Early arrivals'],['2027-01-30','Sat 30 Jan','Welcome lunch, mehendi · Sangeet Night'],['2027-01-31','Sun 31 Jan','Haldi · baraat · pheras'],['2027-02-01','Mon 1 Feb','Check-out by 10 am'],['post','After 1 Feb','Staying on']];
@@ -1277,40 +1354,15 @@ function gStay(g){
   if(g.depart_date&&!ok(g.depart_date))db=true;
   return{a,d,ai:a??2,di:d??4,bad:ab||db};
 }
-function whenHTML(Y){
-  const st=Y.map(g=>({g,...gStay(g)}));
-  const tm=(g,A)=>[A?g.arrive_time:g.depart_time,A?g.arrive_mode:g.depart_mode,(A?g.arrive_ref:g.depart_ref)].filter(x=>x&&x!=='TBD').join(' · ');
-  const cols=GDAYS.map(([k,l,ev],i)=>{
-    const here=st.filter(x=>x.ai<=i&&x.di>=i).length,inC=st.filter(x=>x.a===i).length,outC=st.filter(x=>x.d===i).length;
-    const inU=i===2?st.filter(x=>x.a==null).length:0,outU=i===4?st.filter(x=>x.d==null).length:0;
-    const io=i===5?(outC?`<em>${outC}</em> staying on`:'&nbsp;'):[inC?`<em>+${inC}</em> arriving`:'',inU?`+${inU} expected (not said yet)`:'',outC?`<span class="out">−${outC}</span> leaving`:'',outU?`−${outU} expected (not said yet)`:''].filter(Boolean).join('<br>')||'&nbsp;';
-    return`<button class="gday${i===2||i===3?' wed':''}" data-gday="${k}" aria-pressed="${S.gDay===k}" data-tip="${esc(`${l}: ${here} people at the hotel. Tap to see names.`)}"><span class="dn">${l}</span><span class="ev">${ev}</span><b class="num ${here?(i===2||i===3?'c-done':'c-waiting'):'c-calm'}">${here}</b><span class="io">${io}</span></button>`}).join('');
-  let det='';
-  const i=GDAYS.findIndex(d=>d[0]===S.gDay);
-  if(i>=0){
-    const [k,l]=GDAYS[i],here=st.filter(x=>x.ai<=i&&x.di>=i);
-    const row=(x,A)=>`<div class="nm"><b>${esc(x.g.name)}</b><span>${esc(x.g.list||'')}</span>${(()=>{const t=tm(x.g,A)||(/^tbd$/i.test(String(x.g.travel_plans||'').trim())?'':String(x.g.travel_plans||''));return t?`<i>${esc(t)}</i>`:''})()}</div>`;
-    const list=(arr,A)=>arr.length?arr.sort((p,q)=>((A?p.g.arrive_time:p.g.depart_time)||'99').localeCompare((A?q.g.arrive_time:q.g.depart_time)||'99')||p.g.name.localeCompare(q.g.name)).map(x=>row(x,A)).join(''):'<p class="none">Nobody yet.</p>';
-    const ins=st.filter(x=>x.a===i),outs=st.filter(x=>x.d===i);
-    const unk=i===2?st.filter(x=>x.a==null):i===4?st.filter(x=>x.d==null):[];
-    const bad=st.filter(x=>x.bad);
-    det=`<div class="gdet"><div class="cols">
-      <div><h4>Arriving<small>${ins.length}</small></h4>${list(ins,true)}</div>
-      <div><h4>Leaving<small>${outs.length}</small></h4>${list(outs,false)}</div>
-      <div><h4>${unk.length?'Haven’t said yet':'At the hotel'}<small>${unk.length||here.length}</small></h4>${(unk.length?unk:here).sort((p,q)=>p.g.name.localeCompare(q.g.name)).map(x=>`<div class="nm"><b>${esc(x.g.name)}</b><span>${esc(x.g.list||'')}</span></div>`).join('')||'<p class="none">Nobody.</p>'}</div>
-    </div>${bad.length?`<p class="fix">Date to check: ${bad.map(x=>`${esc(x.g.name)} (${esc(fmt(x.g.arrive_date)||'')}${x.g.depart_date?' → '+esc(fmt(x.g.depart_date)):''})`).join(', ')}. Counted as Sat 30 Jan until it’s fixed.</p>`:''}</div>`;
-  }
-  return`<div class="gwhen"><div class="hd"><h3>Who’s here <i>when</i></h3><span class="caps">People at the hotel each day <span class="q" tabindex="0" data-tip="Built from the dates guests gave in the travel form. Anyone who hasn’t said yet is counted as arriving Sat 30 Jan and leaving Mon 1 Feb. Tap a day to see the names.">?</span></span></div><div class="gdays">${cols}</div>${det}</div>`;
-}
 function renderGuests(){
   renderGSum();
   const G=S.guests,Y=G.filter(coming),F=Y.filter(g=>g.form_at);
-  $('#gHead').innerHTML=G.length?`${Y.length} coming. <i>${F.length} travel ${F.length===1?'form':'forms'} in.</i>`:'Everyone who’s <i>coming.</i>';
   const lists=[...new Set(G.map(g=>g.list))];
   const ls=$('#gList');ls.innerHTML='<option value="">All lists</option>'+lists.map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join('');ls.value=S.g.list;
   const tabs=[['list','Guest list',G.length],['arrivals','Arrivals',Y.filter(g=>g.arrive_date).length],['departures','Departures',Y.filter(g=>g.depart_date).length],['food','Food',Y.filter(g=>g.diet).length],['form','Travel form',Y.length-F.length]];
   $('#gTabs').innerHTML=tabs.map(([k,l,n])=>`<button data-gtab="${k}" aria-pressed="${S.g.tab===k}">${l}<b class="num">${n}</b></button>`).join('');
-  $('#gBar').hidden=!['list','arrivals','departures'].includes(S.g.tab);
+  $('#gBar').hidden=!['list','arrivals','departures'].includes(S.g.tab);renderGDrawer();
+  if(!$('#gKey')){const k=document.createElement('span');k.id='gKey';k.className='gkey';k.innerHTML='<span><span class="dots"><i class="y">F</i></span>Travel form</span><span><span class="dots"><i class="y">ID</i></span>Photo ID</span><span><span class="dots"><i class="y">A</i></span>Arrival date</span><span><span class="dots"><i class="y">R</i></span>Room</span><span><span class="dots"><i></i></span>missing</span>';$('#gBar').appendChild(k)}
   const box=$('#gBody');
   if(!G.length){box.innerHTML='<p class="empty" style="text-align:center;padding:40px 0">The guest list hasn’t been imported yet.</p>';return}
   const list=gFiltered();
@@ -1324,7 +1376,7 @@ function renderGuests(){
     const A=S.g.tab==='arrivals',dk=A?'arrive_date':'depart_date',tk=A?'arrive_time':'depart_time',mk=A?'arrive_mode':'depart_mode',rk=A?'arrive_ref':'depart_ref',pk=A?'pickup':'drop';
     const ys=list.filter(coming),dated=ys.filter(g=>parse(g[dk])),none=ys.filter(g=>!parse(g[dk]));
     const by=new Map();dated.sort((a,b)=>(a[dk]+(a[tk]||'99')).localeCompare(b[dk]+(b[tk]||'99'))).forEach(g=>{by.has(g[dk])||by.set(g[dk],[]);by.get(g[dk]).push(g)});
-    const row=g=>`<div class="item arow grow" id="g-${esc(g.id)}"><button class="ln" data-grow="${esc(g.id)}"><span class="tm num">${esc(g[tk]||'—')}</span><span class="nm">${esc(g.name)}${psize(g)>1?`<small>+${psize(g)-1}</small>`:''}</span><span class="md caps">${esc(g[mk]||'')}${g[rk]?' · '+esc(g[rk]):''}</span><span class="pk">${g[pk]==='yes'?`<span class="sw s-waiting">${A?'Pickup':'Drop'}</span>`:''}</span></button>${S.gRow===g.id?guestNote(g):''}</div>`;
+    const row=g=>`<div class="item arow grow" id="g-${esc(g.id)}"><button class="ln" data-grow="${esc(g.id)}"><span class="tm num">${esc(g[tk]||'—')}</span><span class="nm">${esc(g.name)}${psize(g)>1?`<small>+${psize(g)-1}</small>`:''}</span><span class="md caps">${esc(g[mk]||'')}${g[rk]?' · '+esc(g[rk]):''}</span><span class="pk">${g[pk]==='yes'?`<span class="sw s-waiting">${A?'Pickup':'Drop'}</span>`:''}</span></button></div>`;
     let i=0;
     box.innerHTML=[...by].map(([d,gs])=>{const x=parse(d),ppl=gs.reduce((s,g)=>s+psize(g),0),need=gs.filter(g=>g[pk]==='yes').length;
       return chapter((A?'a:':'d:')+d,`${DOW[x.getDay()]} ${x.getDate()} <i>${MON[x.getMonth()]}</i>`,`${ppl} people${need?` · <span class="c-waiting">${need} ${A?'pickups':'drops'}</span>`:''}`,gs.map(row).join(''),i++)}).join('')
@@ -1538,11 +1590,11 @@ function rpFit(){$$('.rp-lab').forEach(el=>{let sp=[...el.querySelectorAll('span
   if(over()&&sp.length===1&&cut)sp[0].textContent='+'+(cut+1)})}
 addEventListener('resize',()=>{clearTimeout(rpFit.t);rpFit.t=setTimeout(()=>{if(!$('[data-view="rooms"]').hidden)renderRooms()},180)});
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#rpPop'))rpPopClose();else if(S.rp.pick){S.rp.pick=null;renderRooms()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#rpPop'))rpPopClose();else if(S.gRow&&!$('#gDrawer').hidden){S.gRow=null;S.gEdit=null;renderGDrawer()}else if(S.rp.pick){S.rp.pick=null;renderRooms()}}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.rp-room,.rp-site .blk')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 /* one floating bubble for every detail */
-function rpPop(anchor,html){
-  rpPopClose();const el=document.createElement('div');el.className='rp-pop';el.id='rpPop';el.setAttribute('role','dialog');
+function rpPop(anchor,html,cls){
+  rpPopClose();const el=document.createElement('div');el.className='rp-pop'+(cls?' '+cls:'');el.id='rpPop';el.setAttribute('role','dialog');
   el.innerHTML=`<button class="x" data-rpclose="1" aria-label="Close">×</button>${html}`;document.body.appendChild(el);
   const a=anchor.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight;
   const cx=a.left+a.width/2,left=Math.max(12,Math.min(vw-w-12,cx-w/2));
@@ -1593,7 +1645,8 @@ const goTracker=f=>{S.f={status:'active',who:'',type:'',q:'',...f};$('#q').value
 
 /* ---------- events ---------- */
 document.addEventListener('click',async ev=>{
-  if($('#rpPop')&&!ev.target.closest('#rpPop,[data-rproom],[data-rpstat]'))rpPopClose();
+  if($('#rpPop')&&!ev.target.closest('#rpPop,[data-rproom],[data-rpstat],[data-gsum],[data-gday]'))rpPopClose();
+  if(ev.target.id==='gDrawer'){S.gRow=null;S.gEdit=null;renderGDrawer();return}
   const el=ev.target.closest('[data-rproom],[data-rpstat],[data-rpfind],[data-rpunf],[data-rppick],[data-rpparty],[data-rpgo],[data-rpmove],[data-rpclear],[data-rpdo],[data-rpcancel],[data-rpclose],[data-gsum],[data-gscopy],[data-gsopen],[data-gday],[data-go],[data-open],[data-who],[data-group],[data-toggle],[data-s],[data-quick],[data-edit],[data-del],[data-confirmdel],[data-cancel],[data-addin],[data-gtab],[data-gch],[data-grow],[data-gedit],[data-copylink],[data-copymsg],[data-gsent],[data-copygroup],[data-copyform],[data-pday],[data-pnode],[data-plane],[data-cday]');if(!el)return;
   const D=el.dataset;
   if(D.rpclose){rpPopClose();return}
@@ -1610,10 +1663,10 @@ document.addEventListener('click',async ev=>{
   if(D.rpdo){const to=+D.rpdo,p=S.rp.pick;if(!p||!rpCanMove())return;
     if(p.from){const a=rpIn(p.from),b=rpIn(to);rpSave([...a.map(g=>[g,String(to)]),...b.map(g=>[g,String(p.from)])],b.length?`Swapped ${p.from} and ${to}.`:`Moved to ${to}.`)}
     else{const gs=rpParties().filter(x=>p.parties.includes(x.k)).flatMap(x=>x.gs);rpSave(gs.map(g=>[g,String(to)]),`Placed in ${to}.`)}return}
-  if(D.gday){S.gDay=S.gDay===D.gday?null:D.gday;renderGSum();return}
-  if(D.gsum){const pick=D.gi!==undefined;S.gSum=!pick&&S.gSum&&S.gSum.k===D.gsum?null:{k:D.gsum,i:pick?+D.gi:0};renderGSum();if(S.gSum&&(!pick||D.keep))setTimeout(()=>$('#gsDet')?.scrollIntoView({block:'nearest',behavior:'smooth'}),40);return}
+  if(D.gday){gdPop(D.gday,el);return}
+  if(D.gsum){gsPop(D.gsum,D.gi===undefined?0:+D.gi);return}
   if(D.gscopy){copy(D.gscopy,D.gslabel+' names');return}
-  if(D.gsopen){const g=S.guests.find(x=>x.id===D.gsopen);if(!g)return;S.g.tab='list';S.g.list='';S.g.q=g.name;$('#gq').value=g.name;S.gRow=g.id;S.gEdit=null;renderGuests();setTimeout(()=>document.querySelector(`[data-grow="${CSS.escape(g.id)}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}),60);return}
+  if(D.gsopen){rpPopClose();S.gRow=D.gsopen;S.gEdit=null;renderGDrawer();return}
   if(D.go){const g=D.go;goTracker(g==='decisions'?{type:'decision'}:{status:g});return}
   if(D.open){const t=S.tasks.find(x=>x.id===D.open);if(!t)return;goTracker({status:'all'});S.open.add(t.area);S.openRow=t.id;renderTracker();setTimeout(()=>document.getElementById('row-'+t.id)?.scrollIntoView({block:'center'}),60);return}
   if(D.who){goTracker({who:D.who});return}
@@ -1632,7 +1685,7 @@ document.addEventListener('click',async ev=>{
   if(D.cday){S.cday=D.cday;renderDates();return}
   if(D.gtab){S.g.tab=D.gtab;S.gRow=null;S.gEdit=null;if(location.hash!=='#guests')location.hash='#guests';renderGuests();return}
   if(D.gch){S.gopen.has(D.gch)?S.gopen.delete(D.gch):S.gopen.add(D.gch);prefs.gopen=[...S.gopen];savePrefs();renderGuests();return}
-  if(D.grow){S.gRow=S.gRow===D.grow?null:D.grow;S.gEdit=null;renderGuests();return}
+  if(D.grow){S.gRow=S.gRow===D.grow?null:D.grow;S.gEdit=null;renderGDrawer();return}
   if(D.gedit){S.gEdit=S.gEdit===D.gedit?null:D.gedit;renderGuests();return}
   if(D.gsent){const g=S.guests.find(x=>x.id===D.gsent);if(!g)return;const v=g.sent_at?'':new Date().toISOString().slice(0,10);const old=g.sent_at;g.sent_at=v;renderGuests();
     api('saveGuest',{guest:{id:g.id,sent_at:v,_change:v?'marked the form link as sent':'unmarked the form link as sent'}}).then(()=>toast(v?`Marked sent to ${first(g.name)}.`:'Unmarked.')).catch(e=>{g.sent_at=old;renderGuests();toast(e.message)});return}
