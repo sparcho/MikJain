@@ -403,22 +403,30 @@ footer .lnk{color:var(--on-ox);margin-top:22px}
 .rp-level{min-width:0;container-type:inline-size}
 .rp-level h3{display:flex;justify-content:space-between;align-items:center;font:600 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--adobe-d);margin:0 0 8px}
 .rp-north{display:inline-flex;align-items:center;gap:4px;letter-spacing:.1em}.rp-north svg{width:11px;height:14px}
-.rp-plan{position:relative;background:var(--paper-2);border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -18px rgba(43,26,18,.45);overflow:hidden}
-.rp-plan svg{display:block;width:100%;height:auto}
-.rp-plan .ln{fill:none;stroke:#B9A58E;stroke-width:.45}
-.rp-plan .pool{fill:#BFDDEA;stroke:#8FB8CC;stroke-width:.5}
-.rp-plan .wl{fill:var(--wall)}
-.rp-room{cursor:pointer;stroke:transparent;stroke-width:2.2;transition:opacity .15s,filter .15s}
-.rp-room.o-dad{fill:var(--dad)}.rp-room.o-ya{fill:var(--ya)}.rp-room.o-sp{fill:var(--sp)}.rp-room.o-hold{fill:url(#rpHatch)}.rp-room.o-free{fill:var(--free)}
-.rp-room:hover,.rp-room:focus-visible{filter:brightness(.93) saturate(1.25);outline:none}
-.rp-room.sel{stroke:var(--rust)}
-.rp.dim .rp-room:not(.lit){opacity:.18}
-.rp.picking .rp-room.o-free{fill:#E4ECF8}
-.rp-lab{position:absolute;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:1px 2px;line-height:1.14;font-family:var(--sans);font-weight:500;font-size:clamp(7.5px,calc(var(--pt)*8.6),12.5px)}
-.rp-lab b{font:400 1.55em/1 var(--serif);display:flex;align-items:baseline;gap:.4em}
+.rp-plan{position:relative}
+.rp-plan svg{display:block;width:100%;height:auto;overflow:visible}
+.rp-plan .slab{fill:#E7DDCB;stroke:#CDBEA5;stroke-width:1;stroke-linejoin:round;filter:drop-shadow(0 10px 14px rgba(43,26,18,.16)) drop-shadow(0 1px 1px rgba(43,26,18,.18))}
+.rp-plan .neu{fill:#DCCFB9;stroke:#E7DDCB;stroke-width:2.4}
+.rp-plan .court{fill:#F3ECDF;stroke:#CDBEA5;stroke-width:.8}
+.rp-plan .court2{fill:none;stroke:#CDBEA5;stroke-width:.6;stroke-dasharray:2 3}
+.rp-plan .motif{fill:none;stroke:#B98E64;stroke-width:.9;stroke-linejoin:round}
+.rp-plan .pool{fill:#BFE0EC;stroke:#8FC0D4;stroke-width:.8}
+.rp-plan .wave{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round;opacity:.75}
+.rp-plan .note{font:600 6.4px var(--sans);letter-spacing:.16em;text-transform:uppercase;fill:#9A846B;text-anchor:middle}
+.rp-plan .entry path{fill:var(--rust)}
+.rp-plan .entry text{font:600 6.4px var(--sans);letter-spacing:.18em;fill:var(--rust);text-anchor:middle}
+.rp-room{cursor:pointer;stroke:#FBF7F0;stroke-width:2;stroke-linejoin:round;paint-order:fill;transition:opacity .15s,fill .15s}
+.rp-room.o-dad{fill:var(--dad)}.rp-room.o-ya{fill:var(--ya)}.rp-room.o-sp{fill:var(--sp)}.rp-room.o-hold{fill:url(#rpHatch)}.rp-room.o-free{fill:#FBF8F2}
+.rp-room.o-dad:hover,.rp-room.o-dad:focus-visible{fill:#E9CC8F}.rp-room.o-ya:hover,.rp-room.o-ya:focus-visible{fill:#E2B5AF}.rp-room.o-sp:hover,.rp-room.o-sp:focus-visible{fill:#AEC4EA}.rp-room.o-free:hover,.rp-room.o-free:focus-visible{fill:#fff}
+.rp-room:focus{outline:none}
+.rp-room.sel{stroke:var(--rust);stroke-width:3}
+.rp.dim .rp-room:not(.lit){opacity:.22}
+.rp.picking .rp-room.o-free{fill:#EAF0FA}
+.rp-lab{position:absolute;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:1px;padding:calc(var(--pt)*5) calc(var(--pt)*6) 0;line-height:1.16;font-family:var(--sans);font-weight:500;font-size:clamp(7.5px,calc(var(--pt)*8.4),12.5px)}
+.rp-lab b{font:400 1.55em/1 var(--serif);display:flex;align-items:baseline;gap:.4em;white-space:nowrap}
 .rp-lab b small{font:600 .42em/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .rp-lab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rp-lab.o-dad{color:var(--dad-ink)}.rp-lab.o-ya{color:var(--ya-ink)}.rp-lab.o-sp{color:var(--sp-ink)}.rp-lab.o-hold{color:var(--hold-ink)}.rp-lab.o-free{color:#A3907C}
+.rp-lab.o-dad{color:var(--dad-ink)}.rp-lab.o-ya{color:var(--ya-ink)}.rp-lab.o-sp{color:var(--sp-ink)}.rp-lab.o-hold{color:var(--hold-ink)}.rp-lab.o-free{color:#A89883}
 .rp-lab.o-free span{font-style:italic;font-weight:400}
 .rp.dim .rp-lab:not(.lit){opacity:.2}
 @media (max-width:980px){
@@ -1482,8 +1490,16 @@ function rpLevelHTML(key,maxW){
     paths+=`<path class="rp-room o-${i.o}${lit?' lit':''}${pick&&pick.from===r?' sel':''}" d="${room.d}" data-rproom="${r}" tabindex="0" role="button" aria-label="Room ${r}, ${esc(RP_LIST[i.o])}${i.names.length?': '+esc(i.names.join(', ')):''}"/>`;
     labs+=`<div class="rp-lab o-${i.o}${lit?' lit':''}" style="left:calc(${(bx-vx).toFixed(1)}*var(--pt));top:calc(${(by-vy).toFixed(1)}*var(--pt));width:calc(${bw}*var(--pt));height:calc(${bh}*var(--pt))"><b>${r}${rpTag(r)?`<small>${esc(rpTag(r))}</small>`:''}</b>${i.o==='free'?'<span>Free</span>':i.names.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`;
   }
+  let deco='';
+  if(p.court){const[cx,cy,cw,ch]=p.court,m=7,R=Math.min(cw,ch)*.17,sq=a=>[0,1,2,3].map(k=>{const t=a+k*Math.PI/2;return`${(cx+R*Math.cos(t)).toFixed(1)},${(cy+R*Math.sin(t)).toFixed(1)}`}).join(' ');
+    deco+=`<rect class="court" x="${cx-cw/2+m}" y="${cy-ch/2+m}" width="${cw-2*m}" height="${ch-2*m}" rx="5"/><rect class="court2" x="${cx-cw/2+m+5}" y="${cy-ch/2+m+5}" width="${cw-2*m-10}" height="${ch-2*m-10}" rx="3"/><polygon class="motif" points="${sq(0)}"/><polygon class="motif" points="${sq(Math.PI/4)}"/><circle class="motif" cx="${cx}" cy="${cy}" r="${(R*.42).toFixed(1)}"/><text class="note" x="${cx}" y="${cy+R+13}">Open courtyard</text>`}
+  const seen=new Set();for(const[x,y,w,h]of p.pools||[]){const k=[x,y,w,h].join();if(seen.has(k))continue;seen.add(k);
+    deco+=`<rect class="pool" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><path class="wave" d="M${x+w*.22},${y+h*.4}q${w*.14},-3 ${w*.28},0t${w*.28},0M${x+w*.22},${y+h*.62}q${w*.14},-3 ${w*.28},0t${w*.28},0"/>`}
+  if(p.entry&&p.court){const[ex,ey,dr]=p.entry,[cx,cy]=p.court;const x=dr==='W'?ex-13:cx,y=dr==='W'?cy:dr==='S'?ey+13:ey-13,rot={W:0,S:-90,N:90}[dr];
+    deco+=`<g class="entry"><path transform="translate(${x} ${y}) rotate(${rot})" d="M-5,-4.5 3,0 -5,4.5Z"/><text x="${dr==='W'?x-2:x}" y="${dr==='W'?y-9:dr==='S'?y+14:y-9}">ENTRY</text></g>`}
+  for(const[t,x,y]of p.notes||[])deco+=`<text class="note" x="${x}" y="${y+2}">${esc(t)}</text>`;
   return`<div class="rp-level" style="width:${(vw/maxW*100).toFixed(2)}%"><h3><span>Level ${key[1]} · ${Math.min(...Object.keys(p.rooms))}–${Math.max(...Object.keys(p.rooms))}</span><span class="rp-north">N<svg viewBox="0 0 11 14" aria-hidden="true"><path d="M5.5 0 11 14 5.5 10.5 0 14Z" fill="currentColor"/></svg></span></h3>
-    <div class="rp-plan" style="--pt:calc(100cqw/${vw})"><svg viewBox="${p.vb.join(' ')}" aria-label="Block ${key[0]} level ${key[1]} plan">${p.pools?`<path class="pool" d="${p.pools}"/>`:''}${paths}<path class="ln" d="${p.lines}"/><path class="wl" fill-rule="evenodd" d="${p.walls}"/></svg>${labs}</div></div>`;
+    <div class="rp-plan" style="--pt:calc(100cqw/${vw})"><svg viewBox="${p.vb.join(' ')}" aria-label="Block ${key[0]} level ${key[1]} plan"><path class="slab" d="${p.slab}"/>${p.neutral?`<path class="neu" d="${p.neutral}"/>`:''}${deco}${paths}</svg>${labs}</div></div>`;
 }
 /* site key: block positions measured off the satellite view (Sparsh, 1 Jan 27) */
 const RP_SITE={1:[380,232],2:[570,168],3:[792,361],4:[600,558]};
@@ -1507,7 +1523,7 @@ function renderRooms(){
     <div class="rp-site">${rpSiteHTML()}</div>`;
   const maxW=Math.max(...RP_BL.map(b=>b.keys.reduce((n,k)=>n+RP[k].vb[2],0)))*1.04;
   const sw=(c,l,st)=>`<span><i style="background:${c}${st||''}"></i>${l}</span>`;
-  box.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="rpHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#E7E1D6"/><rect width="3" height="7" fill="#D3CBBE"/></pattern></defs></svg>
+  box.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="rpHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#EFE9DE"/><rect width="1.6" height="6" fill="#CFC5B5"/></pattern></defs></svg>
     <div class="rp-legend">${sw('var(--dad)','Dad’s list')}${sw('var(--ya)','Yash & Anna’s list')}${sw('var(--sp)','Sparsh’s list')}${sw('#DDD6CB','On hold')}${sw('var(--free)','Free')}<span class="sp"></span><span>${can?'Tap a room to see or move its guests. “?” means not confirmed yet.':'Tap a room to see who’s in it. “?” means not confirmed yet.'}</span></div>
     ${RP_BL.map(b=>{const rooms=b.keys.flatMap(k=>Object.keys(RP[k].rooms).map(Number)),fr=rooms.filter(r=>inf[r].o==='free').length;
       return`<section class="rp-block" id="rp-b${b.n}"><header><h2>Block ${b.n}</h2><p>${rooms.length} rooms. ${b.blurb}</p><b class="free">${fr} free</b></header><div class="rp-levels">${b.keys.map(k=>rpLevelHTML(k,maxW)).join('')}</div></section>`}).join('')}`;
