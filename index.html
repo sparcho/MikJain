@@ -1452,11 +1452,11 @@ const RP_MOVERS=['Sparsh','Rajiv','Yash','Ana'];   // Sparsh, 1 Jan 27: only Dad
 const rpCanMove=()=>!!S.me&&RP_MOVERS.includes(String(S.me.name).trim());
 const rpRoomsOf=L=>L.kind==='court'?Object.values(L.map).sort((a,b)=>a-b):L.rows.flat().map(c=>Array.isArray(c)?(c[2]==='fix'?null:c[0]):c).filter(c=>typeof c==='number').sort((a,b)=>a-b);
 const rpLabels=()=>{try{return JSON.parse(S.meta.room_labels||'{}')||{}}catch(e){return{}}};
-const rpIn=r=>S.guests.filter(g=>coming(g)&&String(g.room||'').trim()===String(r));
+const rpIn=r=>S.guests.filter(g=>String(g.room||'').trim()===String(r));
 const RP_OWN={'Rajiv & Shalini':'dad','Yash & Anna':'ya','Sparsh':'sp'},RP_LIST={dad:'Dad’s list',ya:'Yash & Anna’s list',sp:'Sparsh’s list',hold:'On hold',free:'Free'};
 function rpInfo(r){
   const gs=rpIn(r),lab=rpLabels()[r];
-  if(gs.length){const c={};gs.forEach(g=>{const o=RP_OWN[g.list]||'dad';c[o]=(c[o]||0)+1});return{o:Object.keys(c).sort((a,b)=>c[b]-c[a])[0],gs,names:gs.map(g=>g.name),lab}}
+  if(gs.length){const c={};gs.forEach(g=>{const o=RP_OWN[g.list]||'dad';c[o]=(c[o]||0)+1});return{o:Object.keys(c).sort((a,b)=>c[b]-c[a])[0],gs,names:gs.map(g=>g.name+(coming(g)?'':' ?')),lab}}
   if(lab)return{o:/^(held|blocked)/i.test(lab)?'hold':'dad',gs:[],names:[lab],lab,only:true};
   return{o:'free',gs:[],names:[]};
 }
@@ -1465,7 +1465,7 @@ const rpType=r=>{const t=RP_T[r]||'';return[r<200?(/suite|Family/.test(t)?'':'Ro
 const rpParties=()=>{const m=new Map();S.guests.filter(g=>coming(g)&&!String(g.room||'').trim()).forEach(g=>{const k=g.household||g.id;if(!m.has(k))m.set(k,[]);m.get(k).push(g)});return[...m.entries()].map(([k,gs])=>({k,gs,list:gs[0].list||''}))};
 function rpRoomHTML(r,style){
   const i=rpInfo(r),f=S.rp.filter,lit=!f||f===i.o,from=S.rp.pick&&S.rp.pick.from===r;
-  const who=i.o==='free'?'<span>Free</span>':i.names.map(n=>`<span>${esc(i.only?n:rpShort(n))}</span>`).join('');
+  const who=i.o==='free'?'<span>Free</span>':i.names.map(n=>`<span>${esc(i.only?n:rpShort(n.replace(/ \?$/,''))+(/ \?$/.test(n)?' ?':''))}</span>`).join('');
   return`<button class="rp-room o-${i.o}${lit?' lit':''}${from?' from':''}" style="${style}" data-rproom="${r}" aria-label="Room ${r}, ${esc(RP_LIST[i.o])}${i.names.length?': '+esc(i.names.join(', ')):''}"><span class="no">${r}<span class="tag">${esc((RP_T[r]||'').replace(' suite','').replace('Sheesh Mahal','Suite').replace('Rajwada','Suite'))}</span></span><span class="who">${who}</span></button>`;
 }
 const RP_YARD='<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="5" width="34" height="34"/><rect x="5" y="5" width="34" height="34" transform="rotate(45 22 22)"/><circle cx="22" cy="22" r="6"/></svg>';
@@ -1491,7 +1491,7 @@ function renderRooms(){
   const box=$('#rpBody');if(!box)return;
   const all=Object.keys(RP_T).map(Number),inf=Object.fromEntries(all.map(r=>[r,rpInfo(r)])),cnt=o=>all.filter(r=>inf[r].o===o).length;
   const used=all.length-cnt('free'),limit=+S.meta.room_limit||75,over=used-limit,parties=rpParties(),ppl=parties.reduce((n,p)=>n+p.gs.length,0);
-  const placedElsewhere=S.guests.filter(g=>coming(g)&&String(g.room||'').trim()&&!(+g.room in RP_T));
+  const placedElsewhere=S.guests.filter(g=>String(g.room||'').trim()&&!(+g.room in RP_T));
   const can=rpCanMove(),pick=S.rp.pick;
   const north='<span class="rp-north">N<svg viewBox="0 0 11 14" aria-hidden="true"><path d="M5.5 0 11 14 5.5 10.5 0 14Z" fill="currentColor"/></svg></span>';
   const tile=(o,l,c)=>`<button class="rp-tile" data-rpf="${o}" aria-pressed="${S.rp.filter===o}"><i style="${c}"></i><b class="num">${cnt(o)}</b><span>${l}</span></button>`;
@@ -1502,7 +1502,7 @@ function renderRooms(){
       <p>rooms in use, against the ${limit} agreed with the hotel.<span>${over>0?`That is ${over} over the limit.`:`${limit-used} to spare.`} ${ppl?`${ppl} ${ppl===1?'guest':'guests'} in ${parties.length} ${parties.length===1?'group':'groups'} still ${ppl===1?'needs':'need'} a room. One room per group would make ${used+parties.length}${used+parties.length>limit?`, which is ${used+parties.length-limit} over`:''}.`:'Every guest has a room.'}</span></p>
       <div class="bar2"><i class="${over>0?'over':''}" style="width:${Math.min(100,used/limit*100)}%"></i></div></div>
     <div class="rp-tiles">${tile('dad','rooms on Dad’s list','background:var(--dad-ink)')}${tile('ya','rooms on Yash & Anna’s list','background:var(--ya-ink)')}${tile('sp','rooms on Sparsh’s list','background:var(--sp-ink)')}${tile('free','rooms free','border:1.5px dashed var(--adobe-d)')}</div>
-    <p class="rp-hint">Tap a tile to spotlight those rooms. ${can?'To move a whole room, tap it, choose Move, then tap where it goes.':'Room moves are made by Rajiv, Sparsh, Yash and Ana.'}</p>
+    <p class="rp-hint">Tap a tile to spotlight those rooms. ${can?'A room’s guests always move together: tap the room, choose Move, then tap where they go. A “?” marks someone not confirmed yet.':'Room moves are made by Rajiv, Sparsh, Yash and Ana.'}</p>
     ${parties.length?`<details class="rp-un"${S.rp.unOpen?' open':''}><summary>${ppl} ${ppl===1?'guest':'guests'} without a room</summary><div class="in"><p>${can?'Tap who is sharing, then tap a room on the plan.':'These guests are coming but haven’t been given a room yet.'}</p>${chips}</div></details>`:''}
     ${placedElsewhere.length?`<p class="rp-hint">Room number not on the plan: ${placedElsewhere.map(g=>`${esc(g.name)} (${esc(g.room)})`).join(', ')}.</p>`:''}
     <div class="rp-nav"><div>${RP_BLOCKS.map(b=>{const fr=b.levels.flatMap(rpRoomsOf).filter(r=>inf[r].o==='free').length;return`<button data-rpgo="rp-b${b.n}"><b>Block ${b.n}</b><small>${fr} free</small></button>`}).join('')}</div></div>
@@ -1514,7 +1514,7 @@ function renderRooms(){
 function rpSheet(html){$('#rpSheetIn').innerHTML=html;$('#rpSheet').hidden=false}
 function rpOpen(r){
   const i=rpInfo(r),b=RP_BLOCKS.find(b=>b.levels.some(L=>rpRoomsOf(L).includes(r))),L=b.levels.find(L=>rpRoomsOf(L).includes(r)),can=rpCanMove();
-  const body=i.gs.length?`<ul>${i.gs.map(g=>`<li><b style="font-weight:500">${esc(g.name)}</b><span>${esc(g.list||'')}</span></li>`).join('')}</ul>`:'';
+  const body=i.gs.length?`<ul>${i.gs.map(g=>`<li><b style="font-weight:500">${esc(g.name)}</b><span>${coming(g)?esc(g.list||''):'Not confirmed yet'}</span></li>`).join('')}</ul>`:'';
   const note=i.lab?`<p class="note">${i.gs.length?'Also noted for this room: ':''}${esc(i.lab)}${i.only?'. This comes from Dad’s marked plan; there is no guest entry to move.':''}</p>`:i.o==='free'?'<p class="note">Nobody is in this room yet.</p>':'';
   rpSheet(`<p class="caps">Block ${b.n} · ${L.name} · ${esc(RP_LIST[i.o])}</p><h2>Room ${r}</h2><p class="meta">${esc(rpType(r))}</p>${body}${note}
     <div class="act">${can&&i.gs.length?`<button class="btn rust" data-rpmove="${r}">Move to another room</button><button class="btn ghost" data-rpclear="${r}">Take out of this room</button>`:''}<button class="btn ghost" data-rpclose="1">Close</button></div>`);
