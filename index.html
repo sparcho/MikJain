@@ -1605,24 +1605,34 @@ function rpLevelHTML(key,maxW){
     <div class="rp-plan" style="--pt:calc(100cqw/${vw})"><svg viewBox="${p.vb.join(' ')}" aria-label="Block ${key[0]} level ${key[1]} plan"><path class="slab" d="${p.slab}"/>${p.neutral?`<path class="neu" d="${p.neutral}"/>`:''}${deco}${paths}</svg>${labs}</div></div>`;
 }
 /* site key: block positions measured off the satellite view (Sparsh, 1 Jan 27) */
-const RP_SITE={1:[380,232],2:[570,168],3:[792,361],4:[600,558]};
+const RP_G=[573,349,67],RP_DIR={1:'W',2:'N',3:'E',4:'S'};
+function rpBox(p){let a=1e9,b=1e9,c=-1e9,d=-1e9;Object.values(p.rooms).forEach(r=>{const[x,y,w,h]=r.box;a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x+w);d=Math.max(d,y+h)});return[a,b,c-a,d-b]}
+/* where each block sits at scale K: its centre on the garden's axis, a fixed gap off the garden's edge */
+function rpSite(K,gap,lv){const[gx,gy,R]=RP_G,o={};let x0=gx-R,y0=gy-R,x1=gx+R,y1=gy+R;
+  const gWE=Math.max(gap,Math.max(rpBox(RP['21'])[2],rpBox(RP['41'])[2])*K/2-R+gap*.6);   // side blocks clear the corners of the north and south ones
+  RP_BL.forEach(b=>{const p=RP[b.n+(lv||'1')],[bx,by,bw,bh]=rpBox(RP[b.n+'1']),w=bw*K,h=bh*K,d=RP_DIR[b.n];
+    const cx=d==='W'?gx-R-gWE-w/2:d==='E'?gx+R+gWE+w/2:gx,cy=d==='N'?gy-R-gap-h/2:d==='S'?gy+R+gap+h/2:gy,[qx,qy,qw,qh]=rpBox(p);
+    o[b.n]={cx,cy,t:`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${K}) translate(${-(qx+qw/2).toFixed(1)} ${-(qy+qh/2).toFixed(1)})`};
+    x0=Math.min(x0,cx-w/2);x1=Math.max(x1,cx+w/2);y0=Math.min(y0,cy-h/2);y1=Math.max(y1,cy+h/2)});
+  const m=26,side=Math.max(x1-x0,y1-y0)+2*m;o.vb=[gx-side/2,gy-side/2,side,side];return o}
 function rpSiteHTML(){
-  const g=RP_BL.map(b=>{const p=RP[b.keys[0]],[x,y]=RP_SITE[b.n];
-    return`<g class="blk${S.rp.blk===b.n?' on':''}" data-rpblk="${b.n}" tabindex="0" role="button" aria-label="Open Block ${b.n}"><g transform="translate(${x} ${y}) scale(.385) translate(${-p.c[0]} ${-p.c[1]})">${Object.values(p.rooms).map(r=>`<path d="${r.d}"/>`).join('')}</g><text x="${x}" y="${y+15}" text-anchor="middle">${b.n}</text></g>`}).join('');
-  return`<svg viewBox="296 66 600 600" aria-label="Site key"><polygon points="545,282 601,282 640,321 640,377 601,416 545,416 506,377 506,321" fill="none" stroke="rgba(244,233,218,.5)" stroke-width="1.5" stroke-dasharray="4 4"/><text class="cap" x="573" y="352" text-anchor="middle">GARDEN</text>${g}<g transform="translate(868 92)"><path d="M0-22 9 12 0 4-9 12Z" fill="rgba(244,233,218,.8)"/><text class="cap" x="0" y="28" text-anchor="middle">N</text></g></svg><p>Tap a block to open it</p>`;
+  const L=rpSite(.385,18,'1'),[vx,vy,vs]=L.vb;
+  const g=RP_BL.map(b=>{const p=RP[b.keys[0]],{cx,cy,t}=L[b.n];
+    return`<g class="blk${S.rp.blk===b.n?' on':''}" data-rpblk="${b.n}" tabindex="0" role="button" aria-label="Open Block ${b.n}"><g transform="${t}">${Object.values(p.rooms).map(r=>`<path d="${r.d}"/>`).join('')}</g><text x="${cx}" y="${cy+15}" text-anchor="middle">${b.n}</text></g>`}).join('');
+  return`<svg viewBox="${vx} ${vy} ${vs} ${vs}" aria-label="Site key"><polygon points="545,282 601,282 640,321 640,377 601,416 545,416 506,377 506,321" fill="none" stroke="rgba(244,233,218,.5)" stroke-width="1.5" stroke-dasharray="4 4"/><text class="cap" x="573" y="352" text-anchor="middle">GARDEN</text>${g}<g transform="translate(${vx+vs-26} ${vy+34})"><path d="M0-22 9 12 0 4-9 12Z" fill="rgba(244,233,218,.8)"/><text class="cap" x="0" y="28" text-anchor="middle">N</text></g></svg><p>Tap a block to open it</p>`;
 }
 /* zoomed-out view: the four blocks on the site, coloured by whose guests are in them */
 const RP_OC={dad:['var(--dad)','Dad'],ya:['var(--ya)','Yash & Anna'],sp:['var(--sp)','Sparsh'],hold:['#D9D2C6','On hold'],free:['#FBF8F2','Free']};
 function rpOverHTML(inf){
-  const lv=S.rp.lv,f=S.rp.filter,K=.46;
-  const blocks=RP_BL.map(b=>{const p=RP[b.n+lv],[x,y]=RP_SITE[b.n];
-    return`<g class="mb" data-rpblk="${b.n}" tabindex="0" role="button" aria-label="Open Block ${b.n}"><g transform="translate(${x} ${y}) scale(${K}) translate(${-p.c[0]} ${-p.c[1]})"><path class="ms" d="${p.slab}"/>${Object.keys(p.rooms).map(r=>`<path class="r o-${inf[r].o}${!f||f===inf[r].o?' lit':''}" d="${p.rooms[r].d}"/>`).join('')}</g><text class="bc" x="${x}" y="${y-12}">BLOCK</text><text class="bn" x="${x}" y="${y+18}">${b.n}</text></g>`}).join('');
+  const lv=S.rp.lv,f=S.rp.filter,L=rpSite(.5,24,lv),[vx,vy,vs]=L.vb;
+  const blocks=RP_BL.map(b=>{const p=RP[b.n+lv],x=L[b.n].cx,y=L[b.n].cy;
+    return`<g class="mb" data-rpblk="${b.n}" tabindex="0" role="button" aria-label="Open Block ${b.n}"><g transform="${L[b.n].t}"><path class="ms" d="${p.slab}"/>${Object.keys(p.rooms).map(r=>`<path class="r o-${inf[r].o}${!f||f===inf[r].o?' lit':''}" d="${p.rooms[r].d}"/>`).join('')}</g><text class="bc" x="${x}" y="${y-12}">BLOCK</text><text class="bn" x="${x}" y="${y+18}">${b.n}</text></g>`}).join('');
   const cards=RP_BL.map(b=>{const rooms=b.keys.flatMap(k=>Object.keys(RP[k].rooms)),n=o=>rooms.filter(r=>inf[r].o===o).length,os=['dad','ya','sp','hold','free'].filter(o=>n(o));
     return`<button class="rp-card" data-rpblk="${b.n}"><span class="t"><h3>Block ${b.n}</h3><span>${rooms.length} rooms</span><em>Open ›</em></span>
       <span class="seg">${os.map(o=>`<i style="flex:${n(o)};background:${o==='hold'?'url(#rpHatch) #D9D2C6':RP_OC[o][0]}"></i>`).join('')}</span>
       <span class="who">${os.map(o=>`<span><i style="background:${RP_OC[o][0]}"></i>${RP_OC[o][1]} <b class="num">${n(o)}</b></span>`).join('')}</span></button>`}).join('');
   return`<div class="rp-over"><div class="rp-map"><div class="lv" role="group" aria-label="Floor"><button data-rplv="1" aria-pressed="${lv==='1'}">Ground</button><button data-rplv="2" aria-pressed="${lv==='2'}">Upper</button></div>
-    <svg viewBox="246 40 690 640" aria-label="Site plan"><polygon class="gd" points="545,282 601,282 640,321 640,377 601,416 545,416 506,377 506,321"/><polygon class="gd2" points="550,294 596,294 628,326 628,372 596,404 550,404 518,372 518,326"/><text class="cap" x="573" y="353">GARDEN</text>${blocks}<g transform="translate(905 78)"><path d="M0-22 9 12 0 4-9 12Z" fill="#8B4A2B"/><text class="cap" style="fill:#8B4A2B" x="0" y="28">N</text></g></svg></div>
+    <svg viewBox="${vx} ${vy} ${vs} ${vs}" aria-label="Site plan"><polygon class="gd" points="545,282 601,282 640,321 640,377 601,416 545,416 506,377 506,321"/><polygon class="gd2" points="550,294 596,294 628,326 628,372 596,404 550,404 518,372 518,326"/><text class="cap" x="573" y="353">GARDEN</text>${blocks}<g transform="translate(${vx+vs-30} ${vy+40})"><path d="M0-22 9 12 0 4-9 12Z" fill="#8B4A2B"/><text class="cap" style="fill:#8B4A2B" x="0" y="28">N</text></g></svg></div>
     <div class="rp-cards">${cards}</div></div>`;
 }
 function renderRooms(){
