@@ -356,6 +356,74 @@ footer .lnk{color:var(--on-ox);margin-top:22px}
 .jr p b{font-weight:400;color:var(--ox)}
 .jr .jti{font:13.5px/1.35 var(--sans);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .jt{color:var(--adobe-d)}
+/* rooms tab */
+.rp-lede{font:15px/1.5 var(--sans);color:var(--on-ox-2);max-width:60ch;margin-top:10px}
+.rp{--wall:#3A2A20;--dad:#F1DDB4;--dad-ink:#7A5208;--ya:#EBCFCB;--ya-ink:#5A1A1C;--sp:#CCDAF0;--sp-ink:#234A8C;--hold:#DDD6CB;--hold-ink:#5F554B;padding-bottom:90px}
+.rp-cap{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 2px;margin-top:34px}
+.rp-cap b{font:400 52px/1 var(--serif)}.rp-cap b small{font:400 24px/1 var(--serif);color:var(--adobe)}
+.rp-cap p{font:15px/1.45 var(--sans);color:var(--cocoa)}.rp-cap p span{color:var(--muted);display:block;font-size:13.5px}
+.rp-cap .bar2{grid-column:1/-1}
+.rp-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.rp-tile{border:1px solid var(--line);background:var(--paper-2);border-radius:3px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0;font:inherit;color:inherit;cursor:pointer}
+.rp-tile b{font:400 30px/1 var(--serif)}.rp-tile span{font:12.5px/1.3 var(--sans);color:var(--muted)}
+.rp-tile i{display:block;height:4px;border-radius:2px;margin-bottom:6px}
+.rp-tile[aria-pressed="true"]{outline:2px solid var(--cocoa);outline-offset:-2px}
+.rp-hint{font:13px/1.4 var(--sans);color:var(--muted);margin-top:8px}
+.rp-un{margin-top:20px;border:1px solid var(--line);border-left:4px solid var(--sp-ink);background:var(--paper-2);border-radius:3px}
+.rp-un summary{cursor:pointer;padding:12px 14px;font:600 14.5px/1.3 var(--sans);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.rp-un summary::-webkit-details-marker{display:none}
+.rp-un summary::after{content:"Show";font:600 10.5px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--adobe-d)}
+.rp-un[open] summary::after{content:"Hide"}
+.rp-un .in{padding:0 14px 14px}.rp-un p{font:13.5px/1.45 var(--sans);color:var(--muted);margin:0 0 10px}
+.rp-un h5{font:600 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--adobe-d);margin:12px 0 6px}
+.rp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rp-chip{border:1px solid var(--line-2);background:none;border-radius:20px;padding:7px 12px;font:13.5px/1.2 var(--sans);color:var(--cocoa);cursor:pointer}
+.rp-chip[aria-pressed="true"]{background:var(--sp-ink);border-color:var(--sp-ink);color:#fff}
+.rp-chip:disabled{cursor:default;opacity:.75}
+.rp-nav{position:sticky;top:76px;z-index:4;background:linear-gradient(var(--paper) 80%,transparent);padding:14px 0 12px;margin-top:10px}
+.rp-nav div{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--wall);border-radius:3px;overflow:hidden;background:var(--paper-2)}
+.rp-nav button{background:none;border:0;border-left:1px solid var(--line);text-align:center;padding:8px 4px;font:12px/1.25 var(--sans);color:inherit;cursor:pointer}
+.rp-nav button:first-child{border-left:0}.rp-nav b{display:block;font:400 19px/1.1 var(--serif)}.rp-nav small{color:var(--muted);font-size:11px}
+.rp-block{padding-top:18px;scroll-margin-top:120px}
+.rp-block>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:1.5px solid var(--wall);padding-bottom:6px}
+.rp-block h2{font:400 30px/1 var(--serif);color:var(--ox);margin:0}.rp-block header p{font:13.5px/1.4 var(--sans);color:var(--muted);margin:0}
+.rp-levels{display:grid;gap:22px;margin-top:14px}
+@media (min-width:900px){.rp-levels{grid-template-columns:1fr 1fr;align-items:start}}
+.rp-level{min-width:0}
+.rp-level h3{display:flex;justify-content:space-between;align-items:center;font:600 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--adobe-d);margin:0 0 6px}
+.rp-north{display:inline-flex;align-items:center;gap:4px;letter-spacing:.1em}.rp-north svg{width:11px;height:14px}
+.rp-plan{display:grid;gap:2px;background:var(--wall);border:3px solid var(--wall);border-radius:2px}
+.rp-plan.court{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(74px,auto)}
+.rp-plan.spine{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);grid-auto-rows:minmax(58px,auto)}
+.rp-room{position:relative;border:0;text-align:left;padding:5px 6px 6px;min-width:0;display:flex;flex-direction:column;gap:2px;background:var(--paper-2);font:inherit;cursor:pointer;transition:opacity .15s}
+.rp-room .no{font:400 19px/1 var(--serif);display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.rp-room .tag{font:600 8.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.75;text-align:right}
+.rp-room .who{font:500 11px/1.25 var(--sans);overflow-wrap:anywhere}.rp-room .who span{display:block}
+.rp-room.o-dad{background:var(--dad);color:var(--dad-ink)}.rp-room.o-ya{background:var(--ya);color:var(--ya-ink)}.rp-room.o-sp{background:var(--sp);color:var(--sp-ink)}
+.rp-room.o-hold{background:repeating-linear-gradient(135deg,var(--hold) 0 6px,#E9E3D9 6px 12px);color:var(--hold-ink)}
+.rp-room.o-free{color:var(--muted);outline:1.5px dashed var(--adobe-d);outline-offset:-5px}
+.rp-room.o-free .who{font-weight:400;font-style:italic}
+.rp-room.from{outline:3px solid var(--rust);outline-offset:-3px}
+.rp-plan.dim .rp-room:not(.lit){opacity:.22}
+.rp.picking .rp-room:not(.from){box-shadow:inset 0 0 0 2px var(--sp-ink)}
+.rp-fix{background:#E4DACA;color:var(--muted);font:600 8.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.rp-fix.yard{background:var(--paper);flex-direction:column;gap:6px;font-size:9.5px}.rp-fix.yard svg{width:44px;height:44px;color:var(--adobe-d)}
+.rp-fix.corr{writing-mode:vertical-rl;letter-spacing:.3em;font-size:8px;background:#EDE5D7}
+.rp-fix.entry{background:var(--wall);color:var(--paper)}
+.rp-side{display:flex;justify-content:space-between;font:11.5px/1.3 var(--sans);color:var(--muted);margin-top:5px}
+.rp-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#CCDAF0;color:#234A8C;font:600 14px/1.35 var(--sans);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 -6px 24px rgba(43,26,18,.25)}
+.rp-bar button{background:none;border:0;text-decoration:underline;font:500 14px var(--sans);color:inherit;padding:0;cursor:pointer}
+.rp-sheet{position:fixed;inset:0;z-index:50;background:rgba(43,26,18,.45);display:flex;align-items:flex-end;justify-content:center}
+.rp-sheet>div{background:var(--paper-2);width:min(520px,100%);max-height:80vh;overflow:auto;border-radius:10px 10px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));border-top:5px solid #3A2A20}
+@media (min-width:700px){.rp-sheet{align-items:center}.rp-sheet>div{border-radius:6px}}
+.rp-sheet h2{font:400 44px/1 var(--serif);color:var(--ox);margin:4px 0 0}.rp-sheet .meta{font:13.5px/1.4 var(--sans);color:var(--muted);margin:4px 0 0}
+.rp-sheet ul{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.rp-sheet li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font:15px/1.35 var(--sans)}
+.rp-sheet li span{color:var(--muted);font-size:13px;text-align:right}
+.rp-sheet .note{margin:12px 0 0;font:14px/1.45 var(--sans);color:var(--muted)}
+.rp-sheet .act{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+@media (max-width:860px){.rp-nav{position:static}}
+@media (max-width:560px){.rp-tiles{grid-template-columns:repeat(2,1fr)}.rp-cap b{font-size:44px}}
 /* guest summary (top of Guests) */
 .gsum{padding:34px 0 6px}
 .gsum .gs-g{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -648,6 +716,7 @@ button.lnkt:hover{color:var(--rust)}
       <a href="#overview" data-tab="overview">Overview</a>
       <a href="#tracker" data-tab="tracker">Tracker</a>
       <a href="#guests" data-tab="guests">Guests</a>
+      <a href="#rooms" data-tab="rooms">Rooms</a>
       <a href="#programme" data-tab="programme">Programme</a>
       <a href="#dates" data-tab="dates">Dates</a>
       <a href="#documents" data-tab="documents">Documents</a>
@@ -787,6 +856,20 @@ button.lnkt:hover{color:var(--rust)}
   </div>
 </section>
 
+<!-- ================= ROOMS ================= -->
+<section data-view="rooms" hidden>
+  <div class="band tband">
+    <div class="wrap">
+      <p class="caps">Fort Rajwada · four blocks</p>
+      <h1>Who sleeps <i>where.</i></h1>
+      <p class="rp-lede">Every room, redrawn from the hotel’s plans, with north at the top. Tap a room to see who’s in it.</p>
+    </div>
+  </div>
+  <div class="wrap rp" id="rpBody"></div>
+  <div class="rp-bar" id="rpBar" hidden><span id="rpBarT"></span><button id="rpBarX" data-rpcancel="1">Cancel</button></div>
+  <div class="rp-sheet" id="rpSheet" hidden><div role="dialog" aria-modal="true" id="rpSheetIn"></div></div>
+</section>
+
 <!-- ================= PROGRAMME ================= -->
 <section data-view="programme" hidden>
   <div class="wide" id="prog"></div>
@@ -850,7 +933,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 const S={token:store.get('hq-token'),me:null,tasks:[],activity:[],programme:[],dates:[],docs:[],people:[],meta:{},guests:[],rooms:[],blocks:[],
   f:{status:'active',who:'',type:'',q:''},open:new Set(),openRow:null,editing:null,adding:null,
-  g:{tab:'list',q:'',list:''},gopen:new Set(),gRow:null,gEdit:null};
+  rp:{filter:null,pick:null,unOpen:false},g:{tab:'list',q:'',list:''},gopen:new Set(),gRow:null,gEdit:null};
 let prefs={};try{prefs=JSON.parse(store.get('hq-prefs')||'{}')}catch(e){}
 const savePrefs=()=>store.set('hq-prefs',JSON.stringify(prefs));
 if(Array.isArray(prefs.open))S.open=new Set(prefs.open);
@@ -866,7 +949,7 @@ async function api(action,body={}){
   if(!j.ok){const e=new Error(j.error||'Something went wrong.');e.code=j.code;throw e}
   return j;
 }
-function load(d){Object.assign(S,{me:d.me,tasks:d.tasks||[],activity:d.activity||[],programme:d.programme||[],dates:d.dates||[],docs:d.docs||[],people:d.people||[],meta:d.meta||{},guests:(d.guests||[]).filter(g=>g.group!=='Not in Vedding'),rooms:d.rooms||[],blocks:d.blocks||[],runsheet:d.runsheet||[]});renderAll()}
+function load(d){Object.assign(S,{me:d.me,tasks:d.tasks||[],activity:d.activity||[],programme:d.programme||[],dates:d.dates||[],docs:d.docs||[],people:d.people||[],meta:d.meta||{},guests:(d.guests||[]).filter(g=>g.group!=='Not in Vedding'&&!/^n/i.test(g.rsvp||'')),rooms:d.rooms||[],blocks:d.blocks||[],runsheet:d.runsheet||[]});renderAll()}
 // Background refreshes wait while someone is typing, so drafts are never wiped.
 function busy(){const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.id!=='q'&&a.id!=='gq')return true;
   if(S.editing||S.adding)return true;
@@ -879,11 +962,12 @@ $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$
   catch(x){m.textContent=x.message;m.className='gmsg err'}finally{b.disabled=false}});
 
 /* ---------- routing ---------- */
-const VIEWS=['overview','tracker','guests','programme','dates','documents'];
+const VIEWS=['overview','tracker','guests','rooms','programme','dates','documents'];
 function route(){const t=(location.hash||'#overview').slice(1);const v=VIEWS.includes(t)?t:'overview';
   $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
   $$('.tabs a').forEach(a=>a.dataset.tab===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+$('#rpSheet').addEventListener('click',e=>{if(e.target.id==='rpSheet')$('#rpSheet').hidden=true});
 
 /* ---------- countdown ---------- */
 const T0=Date.parse('2027-01-30T11:00:00+05:30');
@@ -1119,7 +1203,7 @@ function renderGSum(){
   const pct=(a,b)=>b?Math.round(a/b*100):0,d=daysTo(REG_CLOSES);
   /* Each number opens the names behind it, split into the groups worth chasing separately. */
   const SEG={
-    coming:['list',[['Coming',Y],['Not coming',N],['Not sure',Tn]]],
+    coming:['list',[['Coming',Y],['Not sure',Tn]]],
     reg:['form',[['Registered',F],['Still to register',todo]]],
     todo:['form',[['Link not sent yet',unsent],['Link sent, no reply yet',sentNo]]],
     ids:['list',[['ID received',idA],['Said they’ll send one',idP],['Nothing yet',idNo]]],
@@ -1127,7 +1211,7 @@ function renderGSum(){
   const open=S.gSum&&SEG[S.gSum.k]?S.gSum:null;
   const tile=(k,n,of,label,sub,c,tipTxt,bar)=>`<button class="gs" data-gsum="${k}" aria-expanded="${!!(open&&open.k===k)}" data-tip="${esc(tipTxt)}"><b class="num ${c}">${n}${of!=null?`<small> / ${of}</small>`:''}</b><span class="caps">${label}</span>${bar!=null?`<div class="bar2"><i style="width:${bar}%"></i></div>`:''}<small class="s">${sub}</small><span class="see">${open&&open.k===k?'Hide names':'See names'}</span></button>`;
   const tiles=[
-    tile('coming',Y.length,null,'Coming',`${N.length} not coming${T?` · ${T} not sure`:''}`,'c-done','Guests who said yes. Tap to see the names.'),
+    tile('coming',Y.length,null,'Coming',T?`${T} not sure yet`:'Everyone listed has said yes','c-done','Guests who said yes. Tap to see the names.'),
     tile('reg',F.length,R.length,'Registered',`${pct(F.length,R.length)}% have filled in the travel form`,F.length===R.length?'c-done':'c-waiting','Guests (not counting our own family) who have filled in the travel form. Tap to see who has and who hasn’t.',pct(F.length,R.length)),
     tile('todo',todo.length,null,'Still to register',unsent.length?`${unsent.length} not sent their link yet`:'All links sent; waiting for replies',todo.length?'c-open':'c-calm','Coming, but no travel form yet. Tap to see who.'),
     tile('ids',idIn,R.length,'Photo IDs in',`${idProm} said they’ll send one`,idIn===R.length?'c-done':'c-waiting','Passport (or Aadhaar for Indian guests) received for the hotel. Tap to see whose is in and whose is missing.',pct(idIn,R.length)),
@@ -1192,7 +1276,7 @@ function renderGuests(){
   $('#gHead').innerHTML=G.length?`${Y.length} coming. <i>${F.length} travel ${F.length===1?'form':'forms'} in.</i>`:'Everyone who’s <i>coming.</i>';
   const lists=[...new Set(G.map(g=>g.list))];
   const ls=$('#gList');ls.innerHTML='<option value="">All lists</option>'+lists.map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join('');ls.value=S.g.list;
-  const tabs=[['list','Guest list',G.length],['arrivals','Arrivals',Y.filter(g=>g.arrive_date).length],['departures','Departures',Y.filter(g=>g.depart_date).length],['rooms','Rooms',S.rooms.length],['food','Food',Y.filter(g=>g.diet).length],['form','Travel form',Y.length-F.length]];
+  const tabs=[['list','Guest list',G.length],['arrivals','Arrivals',Y.filter(g=>g.arrive_date).length],['departures','Departures',Y.filter(g=>g.depart_date).length],['food','Food',Y.filter(g=>g.diet).length],['form','Travel form',Y.length-F.length]];
   $('#gTabs').innerHTML=tabs.map(([k,l,n])=>`<button data-gtab="${k}" aria-pressed="${S.g.tab===k}">${l}<b class="num">${n}</b></button>`).join('');
   $('#gBar').hidden=!['list','arrivals','departures'].includes(S.g.tab);
   const box=$('#gBody');
@@ -1336,7 +1420,118 @@ function renderDocs(){
   $('#docs').innerHTML=I.map(card).join('');
 }
 function renderMe(){const b=$('#me');if(!S.me){b.innerHTML='';return}b.innerHTML=`<span class="nm">${esc(S.me.name)}</span><span class="caps">${S.me.role==='admin'?'Admin':S.me.role==='editor'?'Editor':'View only'}</span>`}
-function renderAll(){renderMe();renderOverview();renderTracker();renderGuests();renderProgramme();renderDates();renderDocs()}
+function renderAll(){renderMe();renderOverview();renderTracker();renderGuests();renderRooms();renderProgramme();renderDates();renderDocs()}
+
+/* ---------- ROOMS: the hotel's plans as a schematic; names come from each guest's room number ---------- */
+const RP_T={101:'Family',102:'Family',103:'',104:'',105:'',106:'',107:'',108:'',109:'',110:'',111:'',112:'Twin',114:'Twin',115:'Twin',116:'',117:'',118:'',
+  119:'Terrace',120:'',121:'',122:'',123:'Twin',124:'Twin',125:'Twin',126:'',127:'Sheesh Mahal suite',128:'Rajwada suite',129:'Rajwada suite',130:'Rajwada suite',
+  200:'Twin',201:'',202:'',203:'',204:'Twin · Pool',205:'Pool',206:'Twin · Pool',207:'',208:'',209:'',210:'Twin',
+  211:'Twin',212:'',214:'',215:'',216:'Twin',217:'',218:'Twin',219:'',220:'',221:'',222:'Twin',
+  300:'Twin',301:'',302:'',303:'',304:'Twin · Pool',305:'Pool',306:'Twin · Pool',307:'',308:'',309:'',310:'Twin',
+  311:'Twin',312:'',314:'',315:'',316:'Twin',317:'',318:'Twin',319:'',320:'',321:'',322:'Twin',
+  400:'Twin',401:'',402:'',403:'',404:'Twin',405:'',406:'Twin',407:'',408:'',409:'',410:'',
+  411:'Twin',412:'',414:'',415:'',416:'Twin',417:'',418:'Twin',419:'',421:'',422:'',423:'Twin'};
+const RP_AN=['nw nw en ne ne','w1 cy cy cy e1','w2 cy cy cy e2','w3 cy cy cy e3','sw sw sm se se'],
+  RP_AS=['nw nw nm ne ne','w1 cy cy cy e1','w2 cy cy cy e2','w3 cy cy cy e3','sw sw en se se'],
+  RP_AW=['nw n1 n2 n3 ne','nw cy cy cy ne','en cy cy cy em','sw cy cy cy se','sw s1 s2 s3 se'];
+const rpC=(areas,map,fixed,foot)=>({kind:'court',areas,map,fixed,foot});
+const RP_BLOCKS=[
+ {n:1,series:'100s',blurb:'The long wing off the main lobby. Suites and family on Level 2.',levels:[
+  {name:'Level 1',kind:'spine',foot:['Main entry and lobby at this end','South'],rows:[[110,111],[109,112],[108,114],[107,115],[106,'Lounge'],[105,116],[104,117],[103,118],[102,'Lift · Pantry'],[101,'Stairs · WC']]},
+  {name:'Level 2',kind:'spine',foot:['Conference hall and lobby at this end','South'],rows:[[[127,2],126],[null,125],[[128,2],124],[null,123],[[129,2],'Lounge'],[null,122],[[130,2],121],[null,120],[['Conference hall',2,'fix'],'Lift · Stairs'],[null,119]]}]},
+ {n:2,series:'200s',blurb:'Courtyard block, entered from the north. Plunge pools on the south side.',levels:[
+  {name:'Level 1',...rpC(RP_AN,{nw:210,ne:200,e1:201,e2:202,e3:203,se:204,sm:205,sw:206,w1:209,w2:208,w3:207},{en:'Entry · Stairs'},['Pools along this side','South'])},
+  {name:'Level 2',...rpC(RP_AN,{nw:222,ne:211,e1:212,e2:214,e3:215,se:216,sm:217,sw:218,w1:221,w2:220,w3:219},{en:'Stairs'},['','South'])}]},
+ {n:3,series:'300s',blurb:'Courtyard block, entered from the west. Plunge pools on the east side.',levels:[
+  {name:'Level 1',...rpC(RP_AW,{nw:300,n1:301,n2:302,n3:303,ne:304,em:305,se:306,s3:307,s2:308,s1:309,sw:310},{en:'Entry · Stairs'},['Entry on the west','Pools on the east'])},
+  {name:'Level 2',...rpC(RP_AW,{nw:311,n1:312,n2:314,n3:315,ne:316,em:317,se:318,s3:319,s2:320,s1:321,sw:322},{en:'Stairs'},['West','East'])}]},
+ {n:4,series:'400s',blurb:'Courtyard block, entered from the south.',levels:[
+  {name:'Level 1',...rpC(RP_AS,{nw:404,nm:405,ne:406,e1:407,e2:408,e3:409,se:410,sw:400,w1:403,w2:402,w3:401},{en:'Entry · Stairs'},['Entry on this side','South'])},
+  {name:'Level 2',...rpC(RP_AS,{nw:416,nm:417,ne:418,e1:419,e2:421,e3:422,se:423,sw:411,w1:415,w2:414,w3:412},{en:'Stairs'},['','South'])}]}];
+const RP_MOVERS=['Sparsh','Rajiv','Yash','Ana'];   // Sparsh, 1 Jan 27: only Dad, Sparsh and the couple move rooms
+const rpCanMove=()=>!!S.me&&RP_MOVERS.includes(String(S.me.name).trim());
+const rpRoomsOf=L=>L.kind==='court'?Object.values(L.map).sort((a,b)=>a-b):L.rows.flat().map(c=>Array.isArray(c)?(c[2]==='fix'?null:c[0]):c).filter(c=>typeof c==='number').sort((a,b)=>a-b);
+const rpLabels=()=>{try{return JSON.parse(S.meta.room_labels||'{}')||{}}catch(e){return{}}};
+const rpIn=r=>S.guests.filter(g=>coming(g)&&String(g.room||'').trim()===String(r));
+const RP_OWN={'Rajiv & Shalini':'dad','Yash & Anna':'ya','Sparsh':'sp'},RP_LIST={dad:'Dad’s list',ya:'Yash & Anna’s list',sp:'Sparsh’s list',hold:'On hold',free:'Free'};
+function rpInfo(r){
+  const gs=rpIn(r),lab=rpLabels()[r];
+  if(gs.length){const c={};gs.forEach(g=>{const o=RP_OWN[g.list]||'dad';c[o]=(c[o]||0)+1});return{o:Object.keys(c).sort((a,b)=>c[b]-c[a])[0],gs,names:gs.map(g=>g.name),lab}}
+  if(lab)return{o:/^(held|blocked)/i.test(lab)?'hold':'dad',gs:[],names:[lab],lab,only:true};
+  return{o:'free',gs:[],names:[]};
+}
+const rpShort=n=>{let s=String(n),p;do{p=s;s=s.replace(/ (uncle|aunty|bhaisahab|Bhaisahab|Bhai|ji|Jain|Goel|Sharma|Consul|Kumar|Chacha|Chachi)$/,'')}while(s!==p);return s};
+const rpType=r=>{const t=RP_T[r]||'';return[r<200?(/suite|Family/.test(t)?'':'Royal Palace'):'Palace',t==='Family'?'Family room':t].filter(Boolean).join(' · ')};
+const rpParties=()=>{const m=new Map();S.guests.filter(g=>coming(g)&&!String(g.room||'').trim()).forEach(g=>{const k=g.household||g.id;if(!m.has(k))m.set(k,[]);m.get(k).push(g)});return[...m.entries()].map(([k,gs])=>({k,gs,list:gs[0].list||''}))};
+function rpRoomHTML(r,style){
+  const i=rpInfo(r),f=S.rp.filter,lit=!f||f===i.o,from=S.rp.pick&&S.rp.pick.from===r;
+  const who=i.o==='free'?'<span>Free</span>':i.names.map(n=>`<span>${esc(i.only?n:rpShort(n))}</span>`).join('');
+  return`<button class="rp-room o-${i.o}${lit?' lit':''}${from?' from':''}" style="${style}" data-rproom="${r}" aria-label="Room ${r}, ${esc(RP_LIST[i.o])}${i.names.length?': '+esc(i.names.join(', ')):''}"><span class="no">${r}<span class="tag">${esc((RP_T[r]||'').replace(' suite','').replace('Sheesh Mahal','Suite').replace('Rajwada','Suite'))}</span></span><span class="who">${who}</span></button>`;
+}
+const RP_YARD='<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="5" width="34" height="34"/><rect x="5" y="5" width="34" height="34" transform="rotate(45 22 22)"/><circle cx="22" cy="22" r="6"/></svg>';
+function rpLevelHTML(L){
+  let cells='';const dim=S.rp.filter?' dim':'';
+  if(L.kind==='court'){
+    for(const[a,r]of Object.entries(L.map))cells+=rpRoomHTML(r,`grid-area:${a}`);
+    cells+=`<div class="rp-fix yard" style="grid-area:cy">${RP_YARD}Open courtyard</div>`;
+    for(const[a,t]of Object.entries(L.fixed))cells+=`<div class="rp-fix entry" style="grid-area:${a}">${t}</div>`;
+    return`<div class="rp-plan court${dim}" style="grid-template-areas:${L.areas.map(a=>`'${a}'`).join(' ')}">${cells}</div>`;
+  }
+  L.rows.forEach((row,ri)=>row.forEach((c,ci)=>{
+    if(c===null)return;
+    let span=1,v=c,fix=typeof c==='string';
+    if(Array.isArray(c)){v=c[0];span=c[1];fix=c[2]==='fix'}
+    const st=`grid-column:${ci?3:1};grid-row:${ri+1}/span ${span}`;
+    cells+=fix?`<div class="rp-fix" style="${st}">${v}</div>`:rpRoomHTML(v,st);
+  }));
+  cells+=`<div class="rp-fix corr" style="grid-column:2;grid-row:1/span ${L.rows.length}">Corridor</div>`;
+  return`<div class="rp-plan spine${dim}">${cells}</div>`;
+}
+function renderRooms(){
+  const box=$('#rpBody');if(!box)return;
+  const all=Object.keys(RP_T).map(Number),inf=Object.fromEntries(all.map(r=>[r,rpInfo(r)])),cnt=o=>all.filter(r=>inf[r].o===o).length;
+  const used=all.length-cnt('free'),limit=+S.meta.room_limit||75,over=used-limit,parties=rpParties(),ppl=parties.reduce((n,p)=>n+p.gs.length,0);
+  const placedElsewhere=S.guests.filter(g=>coming(g)&&String(g.room||'').trim()&&!(+g.room in RP_T));
+  const can=rpCanMove(),pick=S.rp.pick;
+  const north='<span class="rp-north">N<svg viewBox="0 0 11 14" aria-hidden="true"><path d="M5.5 0 11 14 5.5 10.5 0 14Z" fill="currentColor"/></svg></span>';
+  const tile=(o,l,c)=>`<button class="rp-tile" data-rpf="${o}" aria-pressed="${S.rp.filter===o}"><i style="${c}"></i><b class="num">${cnt(o)}</b><span>${l}</span></button>`;
+  const lists=[...new Set(parties.map(p=>p.list))];
+  const chips=lists.map(L=>`<h5>${esc(L)}</h5><div class="rp-chips">${parties.filter(p=>p.list===L).map(p=>`<button class="rp-chip" data-rpparty="${esc(p.k)}" aria-pressed="${!!(pick&&pick.parties&&pick.parties.includes(p.k))}"${can?'':' disabled'}>${esc(p.gs.map(g=>rpShort(g.name)).join(' & '))}</button>`).join('')}</div>`).join('');
+  box.classList.toggle('picking',!!pick);
+  box.innerHTML=`<div class="rp-cap"><b class="num ${over>0?'c-alert':'c-done'}">${used}<small> / ${limit}</small></b>
+      <p>rooms in use, against the ${limit} agreed with the hotel.<span>${over>0?`That is ${over} over the limit.`:`${limit-used} to spare.`} ${ppl?`${ppl} ${ppl===1?'guest':'guests'} in ${parties.length} ${parties.length===1?'group':'groups'} still ${ppl===1?'needs':'need'} a room. One room per group would make ${used+parties.length}${used+parties.length>limit?`, which is ${used+parties.length-limit} over`:''}.`:'Every guest has a room.'}</span></p>
+      <div class="bar2"><i class="${over>0?'over':''}" style="width:${Math.min(100,used/limit*100)}%"></i></div></div>
+    <div class="rp-tiles">${tile('dad','rooms on Dad’s list','background:var(--dad-ink)')}${tile('ya','rooms on Yash & Anna’s list','background:var(--ya-ink)')}${tile('sp','rooms on Sparsh’s list','background:var(--sp-ink)')}${tile('free','rooms free','border:1.5px dashed var(--adobe-d)')}</div>
+    <p class="rp-hint">Tap a tile to spotlight those rooms. ${can?'To move a whole room, tap it, choose Move, then tap where it goes.':'Room moves are made by Rajiv, Sparsh, Yash and Ana.'}</p>
+    ${parties.length?`<details class="rp-un"${S.rp.unOpen?' open':''}><summary>${ppl} ${ppl===1?'guest':'guests'} without a room</summary><div class="in"><p>${can?'Tap who is sharing, then tap a room on the plan.':'These guests are coming but haven’t been given a room yet.'}</p>${chips}</div></details>`:''}
+    ${placedElsewhere.length?`<p class="rp-hint">Room number not on the plan: ${placedElsewhere.map(g=>`${esc(g.name)} (${esc(g.room)})`).join(', ')}.</p>`:''}
+    <div class="rp-nav"><div>${RP_BLOCKS.map(b=>{const fr=b.levels.flatMap(rpRoomsOf).filter(r=>inf[r].o==='free').length;return`<button data-rpgo="rp-b${b.n}"><b>Block ${b.n}</b><small>${fr} free</small></button>`}).join('')}</div></div>
+    ${RP_BLOCKS.map(b=>{const rooms=b.levels.flatMap(rpRoomsOf),fr=rooms.filter(r=>inf[r].o==='free').length;
+      return`<section class="rp-block" id="rp-b${b.n}"><header><h2>Block ${b.n}</h2><p>${rooms.length} rooms, ${b.series}. ${b.blurb} <b>${fr} free.</b></p></header><div class="rp-levels">${b.levels.map(L=>`<div class="rp-level"><h3><span>${L.name} · ${rpRoomsOf(L)[0]}–${Math.max(...rpRoomsOf(L))}</span>${north}</h3>${rpLevelHTML(L)}<div class="rp-side"><span>${L.foot[0]}</span><span>${L.foot[1]}</span></div></div>`).join('')}</div></section>`}).join('')}`;
+  const bar=$('#rpBar');bar.hidden=!pick;
+  if(pick)$('#rpBarT').textContent=pick.from?`Tap the room ${pick.from}’s guests should move to`:`Tap a room for ${rpParties().filter(p=>pick.parties.includes(p.k)).flatMap(p=>p.gs.map(g=>rpShort(g.name))).join(', ')}`;
+}
+function rpSheet(html){$('#rpSheetIn').innerHTML=html;$('#rpSheet').hidden=false}
+function rpOpen(r){
+  const i=rpInfo(r),b=RP_BLOCKS.find(b=>b.levels.some(L=>rpRoomsOf(L).includes(r))),L=b.levels.find(L=>rpRoomsOf(L).includes(r)),can=rpCanMove();
+  const body=i.gs.length?`<ul>${i.gs.map(g=>`<li><b style="font-weight:500">${esc(g.name)}</b><span>${esc(g.list||'')}</span></li>`).join('')}</ul>`:'';
+  const note=i.lab?`<p class="note">${i.gs.length?'Also noted for this room: ':''}${esc(i.lab)}${i.only?'. This comes from Dad’s marked plan; there is no guest entry to move.':''}</p>`:i.o==='free'?'<p class="note">Nobody is in this room yet.</p>':'';
+  rpSheet(`<p class="caps">Block ${b.n} · ${L.name} · ${esc(RP_LIST[i.o])}</p><h2>Room ${r}</h2><p class="meta">${esc(rpType(r))}</p>${body}${note}
+    <div class="act">${can&&i.gs.length?`<button class="btn rust" data-rpmove="${r}">Move to another room</button><button class="btn ghost" data-rpclear="${r}">Take out of this room</button>`:''}<button class="btn ghost" data-rpclose="1">Close</button></div>`);
+}
+function rpConfirm(to){
+  const p=S.rp.pick,t=rpInfo(to),nm=gs=>gs.map(g=>rpShort(g.name)).join(', ');
+  if(p.from){const f=rpInfo(p.from);
+    rpSheet(`<p class="caps">${t.gs.length?'Swap two rooms':'Move a room'}</p><h2 style="font-size:32px">${p.from} → ${to}</h2><p class="note">${t.gs.length?`${esc(nm(f.gs))} to room ${to}, and ${esc(nm(t.gs))} to room ${p.from}.`:`${esc(nm(f.gs))} to room ${to}. Room ${p.from} becomes free.`}${t.only?` Room ${to} is marked “${esc(t.lab)}”.`:''}</p><div class="act"><button class="btn rust" data-rpdo="${to}">${t.gs.length?'Swap them':'Move them'}</button><button class="btn ghost" data-rpcancel="1">Cancel</button></div>`)}
+  else{const gs=rpParties().filter(x=>p.parties.includes(x.k)).flatMap(x=>x.gs);
+    rpSheet(`<p class="caps">Place guests</p><h2 style="font-size:32px">Room ${to}</h2><p class="note">${esc(nm(gs))} ${gs.length===1?'goes':'go'} into ${to}${t.gs.length?`, sharing with ${esc(nm(t.gs))}`:''}.${t.only?` It is marked “${esc(t.lab)}”.`:''}</p><div class="act"><button class="btn rust" data-rpdo="${to}">Place here</button><button class="btn ghost" data-rpcancel="1">Cancel</button></div>`)}
+}
+async function rpSave(changes,msg){   // changes: [[guest, newRoom]]
+  $('#rpSheet').hidden=true;S.rp.pick=null;const old=changes.map(([g])=>[g,g.room]);
+  changes.forEach(([g,r])=>g.room=r);renderRooms();toast('Saving…');
+  try{for(const[g,r]of changes)await api('saveGuest',{guest:{id:g.id,room:r,_change:r?`moved to room ${r}`:'taken out of their room'}});toast(msg);refresh(true,1)}
+  catch(e){old.forEach(([g,r])=>g.room=r);renderRooms();if(e.code===401)signOut('Please sign in again.');else toast('Not saved: '+e.message);refresh(true,1)}
+}
 
 /* ---------- writes ---------- */
 async function saveTask(task,okMsg){try{await api('saveTask',{task});await refresh(true);toast(okMsg||'Saved.');return true}catch(e){if(e.code===401){signOut('Please sign in again.');return false}toast(e.message);return false}}
@@ -1344,8 +1539,19 @@ const goTracker=f=>{S.f={status:'active',who:'',type:'',q:'',...f};$('#q').value
 
 /* ---------- events ---------- */
 document.addEventListener('click',async ev=>{
-  const el=ev.target.closest('[data-gsum],[data-gscopy],[data-gsopen],[data-gday],[data-go],[data-open],[data-who],[data-group],[data-toggle],[data-s],[data-quick],[data-edit],[data-del],[data-confirmdel],[data-cancel],[data-addin],[data-gtab],[data-gch],[data-grow],[data-gedit],[data-copylink],[data-copymsg],[data-gsent],[data-copygroup],[data-copyform],[data-pday],[data-pnode],[data-plane],[data-cday]');if(!el)return;
+  const el=ev.target.closest('[data-rproom],[data-rpf],[data-rpparty],[data-rpgo],[data-rpmove],[data-rpclear],[data-rpdo],[data-rpcancel],[data-rpclose],[data-gsum],[data-gscopy],[data-gsopen],[data-gday],[data-go],[data-open],[data-who],[data-group],[data-toggle],[data-s],[data-quick],[data-edit],[data-del],[data-confirmdel],[data-cancel],[data-addin],[data-gtab],[data-gch],[data-grow],[data-gedit],[data-copylink],[data-copymsg],[data-gsent],[data-copygroup],[data-copyform],[data-pday],[data-pnode],[data-plane],[data-cday]');if(!el)return;
   const D=el.dataset;
+  if(D.rpclose){$('#rpSheet').hidden=true;return}
+  if(D.rpcancel){$('#rpSheet').hidden=true;S.rp.pick=null;renderRooms();return}
+  if(D.rpf){S.rp.filter=S.rp.filter===D.rpf?null:D.rpf;renderRooms();return}
+  if(D.rpgo){document.getElementById(D.rpgo)?.scrollIntoView({behavior:'smooth'});return}
+  if(D.rpparty){if(!rpCanMove())return;const ps=new Set(S.rp.pick&&S.rp.pick.parties||[]);ps.has(D.rpparty)?ps.delete(D.rpparty):ps.add(D.rpparty);S.rp.pick=ps.size?{parties:[...ps]}:null;S.rp.unOpen=true;renderRooms();return}
+  if(D.rpmove){$('#rpSheet').hidden=true;S.rp.pick={from:+D.rpmove};renderRooms();return}
+  if(D.rpclear){const r=+D.rpclear,gs=rpIn(r);if(el.dataset.sure){rpSave(gs.map(g=>[g,'']),`Room ${r} is now free.`)}else{el.dataset.sure=1;el.textContent='Tap again to confirm'}return}
+  if(D.rproom){const r=+D.rproom,p=S.rp.pick;if(!p){rpOpen(r);return}if(p.from===r){S.rp.pick=null;renderRooms();return}rpConfirm(r);return}
+  if(D.rpdo){const to=+D.rpdo,p=S.rp.pick;if(!p||!rpCanMove())return;
+    if(p.from){const a=rpIn(p.from),b=rpIn(to);rpSave([...a.map(g=>[g,String(to)]),...b.map(g=>[g,String(p.from)])],b.length?`Swapped ${p.from} and ${to}.`:`Moved to ${to}.`)}
+    else{const gs=rpParties().filter(x=>p.parties.includes(x.k)).flatMap(x=>x.gs);rpSave(gs.map(g=>[g,String(to)]),`Placed in ${to}.`)}return}
   if(D.gday){S.gDay=S.gDay===D.gday?null:D.gday;renderGSum();return}
   if(D.gsum){const pick=D.gi!==undefined;S.gSum=!pick&&S.gSum&&S.gSum.k===D.gsum?null:{k:D.gsum,i:pick?+D.gi:0};renderGSum();if(S.gSum&&(!pick||D.keep))setTimeout(()=>$('#gsDet')?.scrollIntoView({block:'nearest',behavior:'smooth'}),40);return}
   if(D.gscopy){copy(D.gscopy,D.gslabel+' names');return}
